@@ -10,7 +10,7 @@
 
 Not covered by the content license:
 
-- the portrait photograph (Photo: CyberChess 2026 / CERT.LV) and the CV
+- the CV
 - abstracts and papers in the publications list, which follow each paper's own terms
 - quotations from sources, including national risk assessments
 - third-party data and icons, which follow their own terms:

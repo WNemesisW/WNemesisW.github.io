@@ -11,7 +11,6 @@ Jouni Ihanus: *Cyberattacks on the service chains of different sectors*. www.iha
 Some projects are updated weekly, so include the date. If you crop, translate or otherwise change the material, say so, for example "adapted from". The license does not allow you to suggest that I endorse your use or your conclusions.
 
 ## Not covered by the license
-- **Portrait photograph** (Photo: CyberChess 2026 / CERT.LV). The rights remain with its owner.
 - **CV.** The CV page is not licensed for reuse.
 - **Publications.** You may reuse the list of publications. The abstracts and the papers themselves follow the terms of each paper. See the DOI link of each paper.
 - **Quotations** from sources, including verbatim quotations from national risk assessments, follow the terms of their sources. For example, the terms of the Finnish National Risk Assessment 2026 prohibit commercial use. Reuse quotations under your own right of quotation, and name the source.
@@ -34,7 +33,6 @@ Viittausmalli: Jouni Ihanus: *Cyberattacks on the service chains of different se
 Osaa projekteista päivitetään viikoittain, joten merkitse päivämäärä. Lisenssi ei salli antaa ymmärtää, että hyväksyn käyttösi tai johtopäätöksesi.
 
 Lisenssi ei koske näitä:
-- profiilikuva (Kuva: CyberChess 2026 / CERT.LV)
 - CV
 - julkaisujen tiivistelmät ja artikkelit
 - lähteistä otetut lainaukset, joita käytetään oman sitaattioikeuden nojalla lähde mainiten; esimerkiksi Kansallisen riskiarvion 2026 ehdot kieltävät kaupallisen käytön
@@ -51,7 +49,6 @@ Hänvisning: Jouni Ihanus: *Cyberattacks on the service chains of different sect
 En del projekt uppdateras varje vecka, så ange datumet. Licensen tillåter inte att du ger intryck av att jag godkänner din användning eller dina slutsatser.
 
 Licensen gäller inte:
-- porträttfotot (Foto: CyberChess 2026 / CERT.LV)
 - cv:t
 - sammanfattningar och artiklar i publikationslistan
 - citat från källor, som används med egen citaträtt och med källan angiven; villkoren för Finlands nationella riskbedömning 2026 förbjuder till exempel kommersiell användning
