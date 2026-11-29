@@ -268,7 +268,7 @@ a:hover { color: var(--global-link-color-hover); }
 .ih-portrait--levels .ih-portrait__photo { left: 130px; }
 .ih-sa { position: absolute; left: 0; top: 298px; width: 430px; }
 .ih-sa svg { display: block; width: 100%; height: auto; }
-.ih-sa__p { display: none; }
+.ih-sa .ih-sa__p { display: none; }
 .ih-sa__card { fill: var(--ih-surface); stroke: var(--ih-line); }
 .ih-sa__lbl { font-family: var(--ih-font-mono); font-size: 13px; letter-spacing: 0.06em; }
 .ih-sa__p .ih-sa__lbl { font-size: 12px; }
@@ -537,8 +537,8 @@ a:hover { color: var(--global-link-color-hover); }
   .ih-portrait--levels { width: 300px; height: auto; }
   .ih-portrait--levels .ih-portrait__photo { position: relative; left: 32px; }
   .ih-sa { position: relative; left: 0; top: 0; width: 300px; margin-top: -36px; }
-  .ih-sa__w { display: none; }
-  .ih-sa__p { display: block; }
+  .ih-sa .ih-sa__w { display: none; }
+  .ih-sa .ih-sa__p { display: block; }
   .ih-hero__title { font-size: 34px; line-height: 1.08; }
   .ih-hero__lead { font-size: 17px; }
   .ih-actions { flex-direction: column; }
