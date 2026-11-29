@@ -260,23 +260,6 @@ a:hover { color: var(--global-link-color-hover); }
   border: 6px solid var(--ih-surface);
   box-shadow: 0 2px 12px rgba(15, 23, 41, 0.10);
 }
-/* Monogrammi valokuvan tilalla (29.11.2026: valokuvalle ei ole käyttölupaa) */
-.ih-portrait { container-type: inline-size; }
-.ih-portrait__mono {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--ih-surface);
-  border-color: var(--ih-line);
-  color: var(--ih-head);
-  font-family: var(--ih-font-head);
-  font-weight: 600;
-  font-size: 72px;
-  font-size: 20cqw;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  user-select: none;
-}
 
 .ih-highlights { border-top: 1px solid var(--ih-line); border-bottom: 1px solid var(--ih-line); background: var(--ih-surface); }
 .ih-highlights__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding-top: 32px; padding-bottom: 32px; }
