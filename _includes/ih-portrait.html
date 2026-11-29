@@ -1,12 +1,21 @@
 <div class="ih-portrait{% if include.size %} ih-portrait--{{ include.size }}{% endif %}">
   <svg class="ih-portrait__rings" viewBox="0 0 360 360" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="ih-pg-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="ih-pg-a"></stop><stop offset="1" class="ih-pg-b"></stop></linearGradient>
+      <linearGradient id="ih-pg-sweep" gradientUnits="userSpaceOnUse" x1="180" y1="2" x2="334.1" y2="91"><stop offset="0" class="ih-pg-s0"></stop><stop offset="1" class="ih-pg-s1"></stop></linearGradient>
+      <radialGradient id="ih-pg-glow"><stop offset="0.5" class="ih-pg-g0"></stop><stop offset="1" class="ih-pg-g1"></stop></radialGradient>
+    </defs>
+    <circle class="ih-glow" cx="180" cy="180" r="160" fill="url(#ih-pg-glow)"></circle>
     <circle class="ih-ring" cx="180" cy="180" r="178"></circle>
-    <circle class="ih-ring" cx="180" cy="180" r="146"></circle>
+    <circle class="ih-ring ih-ring--grad" cx="180" cy="180" r="146"></circle>
     <circle class="ih-ring" cx="180" cy="180" r="114" stroke-dasharray="2 6"></circle>
-    <path d="M180 2 A178 178 0 0 1 334.1 91" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-    <circle cx="334.1" cy="91" r="5" fill="currentColor"></circle>
-    <circle cx="53.6" cy="253" r="4" fill="currentColor" fill-opacity="0.7"></circle>
-    <circle cx="81.3" cy="123" r="3.5" fill="currentColor" fill-opacity="0.5"></circle>
+    <circle class="ih-ring ih-ring--photo" cx="180" cy="180" r="107"></circle>
+    <g class="ih-orbit">
+      <path class="ih-sweep" d="M180 2 A178 178 0 0 1 334.1 91"></path>
+      <circle class="ih-dot ih-dot--a" cx="334.1" cy="91" r="5"></circle>
+    </g>
+    <g class="ih-orbit ih-orbit--mid"><circle class="ih-dot ih-dot--b" cx="53.6" cy="253" r="4"></circle></g>
+    <g class="ih-orbit ih-orbit--rev"><circle class="ih-dot ih-dot--c" cx="81.3" cy="123" r="3.5"></circle></g>
   </svg>
   <img class="ih-portrait__img" src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="{{ site.author.name }}" width="600" height="600">
 </div>

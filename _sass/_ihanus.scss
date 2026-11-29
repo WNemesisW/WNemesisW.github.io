@@ -29,6 +29,10 @@
   --ih-accent: #0E7C74;
   --ih-accent-hover: #0A5E58;
   --ih-head: #0E7C74;
+  /* Profiilikuvan kehämotiivi (Jouni 29.11.2026: modernimpi ja hitusen värikkäämpi) */
+  --ih-orbit-a: #0E7C74;
+  --ih-orbit-b: #4F6BD8;
+  --ih-orbit-c: #C46A1B;
   --ih-on-accent: #FFFFFF;
   --ih-band-bg: #0F1729;
   --ih-band-text: #F6F7F9;
@@ -72,6 +76,10 @@ html[data-theme="dark"] {
   --ih-accent-hover: #B5D0F7;
   --ih-on-accent: #0B1220;
   --ih-head: #9AA6BA;
+  /* Kehämotiivi on poikkeus neutraaleista koristeista (Jouni 29.11.2026): sininen ja violetti, lämmin piste; ei turkoosia */
+  --ih-orbit-a: #8AB4F0;
+  --ih-orbit-b: #B69CF6;
+  --ih-orbit-c: #F2B66D;
   --ih-band-bg: #0E1422;
   --ih-band-text: #E6EDF7;
   --ih-band-accent: #9AA6BA;
@@ -249,6 +257,23 @@ a:hover { color: var(--global-link-color-hover); }
 .ih-portrait { position: relative; width: 360px; height: 360px; color: var(--ih-head); }
 .ih-portrait__rings { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .ih-portrait__rings .ih-ring { fill: none; stroke: var(--ih-ring); stroke-width: 1; }
+.ih-portrait__rings .ih-ring--grad { stroke: url(#ih-pg-ring); stroke-width: 1.25; }
+.ih-portrait__rings .ih-ring--photo { stroke: url(#ih-pg-ring); stroke-width: 1.5; opacity: 0.85; }
+.ih-portrait__rings .ih-sweep { fill: none; stroke: url(#ih-pg-sweep); stroke-width: 2.5; stroke-linecap: round; }
+.ih-pg-a { stop-color: var(--ih-orbit-a); }
+.ih-pg-b { stop-color: var(--ih-orbit-b); }
+.ih-pg-s0 { stop-color: var(--ih-orbit-a); stop-opacity: 0; }
+.ih-pg-s1 { stop-color: var(--ih-orbit-b); stop-opacity: 1; }
+.ih-pg-g0 { stop-color: var(--ih-orbit-b); stop-opacity: 0.14; }
+.ih-pg-g1 { stop-color: var(--ih-orbit-a); stop-opacity: 0; }
+.ih-dot--a { fill: var(--ih-orbit-b); }
+.ih-dot--b { fill: var(--ih-orbit-a); }
+.ih-dot--c { fill: var(--ih-orbit-c); }
+.ih-orbit { transform-box: view-box; transform-origin: 50% 50%; animation: ih-orbit 48s linear infinite; }
+.ih-orbit--mid { animation-duration: 72s; }
+.ih-orbit--rev { animation-duration: 96s; animation-direction: reverse; }
+@keyframes ih-orbit { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ih-orbit { animation: none; } }
 .ih-portrait__img {
   position: absolute;
   left: 22%;
