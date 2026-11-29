@@ -1,8 +1,8 @@
-Contributions are welcome! 
+# Contributing
 
-Please add issues and make pull requests. There are no stupid questions. All ideas are welcome. This is a volunteer project. Be excellent to each other.
+This is a personal website, not a template. Pull requests are not accepted.
 
-Bug reports and feature requests to the template  should be [submitted via GitHub](https://github.com/academicpages/academicpages.github.io/issues/new/choose). For questions concerning how to style the template, please feel free to start a [new discussion on GitHub](https://github.com/academicpages/academicpages.github.io/discussions).
+Corrections and feedback are welcome by email or LinkedIn (links in the site footer). Verified corrections are
+listed on the sources and method pages of each project.
 
-Fork from master and go from there. Remember that this repository is intended to remain a generic, ready-to-fork template that demonstrates the features of academicpages.
-
+For reuse of the content, see `COPYRIGHT.md` and https://www.ihanus.eu/license/.
