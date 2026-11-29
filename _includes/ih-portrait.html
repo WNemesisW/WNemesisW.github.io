@@ -1,8 +1,8 @@
 <div class="ih-portrait{% if include.size %} ih-portrait--{{ include.size }}{% endif %}{% if include.levels %} ih-portrait--levels{% endif %}">
-  <div class="ih-portrait__grid" aria-hidden="true"></div>
-  <div class="ih-portrait__frame" aria-hidden="true"></div>
-  <div class="ih-portrait__panel">
-    <img class="ih-portrait__img" src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="{{ site.author.name }}" width="600" height="600">
-    {% if include.levels %}{% include ih-sa-levels.html %}{% endif %}
+  <div class="ih-portrait__fig">
+    <div class="ih-portrait__grid" aria-hidden="true"></div>
+    <div class="ih-portrait__frame" aria-hidden="true"></div>
+    <div class="ih-portrait__panel"><img class="ih-portrait__img" src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="{{ site.author.name }}" width="600" height="600"></div>
   </div>
+  {% if include.levels %}{% include ih-sa-levels.html %}{% endif %}
 </div>
