@@ -11,7 +11,7 @@
     <circle cx="-163.6" cy="98" r="5.5" fill="#8AB4F0" fill-opacity="0.7"/>
     <circle cx="-127.8" cy="-70" r="4.5" fill="#8AB4F0" fill-opacity="0.5"/>
     <clipPath id="ph"><circle r="104"/></clipPath>
-    <image x="-104" y="-104" width="208" height="208" href="jouni-ihanus-2026.jpg" xlink:href="jouni-ihanus-2026.jpg" clip-path="url(#ph)"/>
+    <image x="-104" y="-104" width="208" height="208" href="jouni-ihanus-2026b.jpg" xlink:href="jouni-ihanus-2026b.jpg" clip-path="url(#ph)"/>
     <circle r="104" fill="none" stroke="#0E1422" stroke-width="6"/>
   </g>
   <text x="80" y="270" font-family="Inter" font-weight="600" font-size="72" letter-spacing="-1.5" fill="#E6EDF7">Jouni Ihanus</text>
