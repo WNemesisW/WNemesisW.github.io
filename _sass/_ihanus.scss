@@ -33,6 +33,7 @@
   --ih-orbit-a: #0E7C74;
   --ih-orbit-b: #4F6BD8;
   --ih-orbit-c: #C46A1B;
+  --ih-orbit-d: #2E8540;
   --ih-on-accent: #FFFFFF;
   --ih-band-bg: #0F1729;
   --ih-band-text: #F6F7F9;
@@ -80,6 +81,7 @@ html[data-theme="dark"] {
   --ih-orbit-a: #8AB4F0;
   --ih-orbit-b: #B69CF6;
   --ih-orbit-c: #F2B66D;
+  --ih-orbit-d: #7BD88F;
   --ih-band-bg: #0E1422;
   --ih-band-text: #E6EDF7;
   --ih-band-accent: #9AA6BA;
@@ -254,37 +256,40 @@ a:hover { color: var(--global-link-color-hover); }
 .ih-hero__title { margin: 0 0 24px; font-size: clamp(40px, 5.2vw, 64px); line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance; }
 .ih-hero__lead { margin: 0 0 36px; max-width: 62ch; font-size: 19px; line-height: 1.65; color: var(--ih-muted); text-wrap: pretty; }
 .ih-hero__figure { flex: 1 1 380px; display: flex; justify-content: center; }
-.ih-portrait { position: relative; width: 360px; height: 360px; color: var(--ih-head); }
-.ih-portrait__rings { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-.ih-portrait__rings .ih-ring { fill: none; stroke: var(--ih-ring); stroke-width: 1; }
-.ih-portrait__rings .ih-ring--grad { stroke: url(#ih-pg-ring); stroke-width: 1.25; }
-.ih-portrait__rings .ih-ring--photo { stroke: url(#ih-pg-ring); stroke-width: 1.5; opacity: 0.85; }
-.ih-portrait__rings .ih-sweep { fill: none; stroke: url(#ih-pg-sweep); stroke-width: 2.5; stroke-linecap: round; }
-.ih-pg-a { stop-color: var(--ih-orbit-a); }
-.ih-pg-b { stop-color: var(--ih-orbit-b); }
-.ih-pg-s0 { stop-color: var(--ih-orbit-a); stop-opacity: 0; }
-.ih-pg-s1 { stop-color: var(--ih-orbit-b); stop-opacity: 1; }
-.ih-pg-g0 { stop-color: var(--ih-orbit-b); stop-opacity: 0.14; }
-.ih-pg-g1 { stop-color: var(--ih-orbit-a); stop-opacity: 0; }
-.ih-dot--a { fill: var(--ih-orbit-b); }
-.ih-dot--b { fill: var(--ih-orbit-a); }
-.ih-dot--c { fill: var(--ih-orbit-c); }
-.ih-orbit { transform-box: view-box; transform-origin: 50% 50%; animation: ih-orbit 48s linear infinite; }
-.ih-orbit--mid { animation-duration: 72s; }
-.ih-orbit--rev { animation-duration: 96s; animation-direction: reverse; }
-@keyframes ih-orbit { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .ih-orbit { animation: none; } }
-.ih-portrait__img {
-  position: absolute;
-  left: 22%;
-  top: 22%;
-  width: 56%;
-  height: 56%;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 6px solid var(--ih-surface);
-  box-shadow: 0 2px 12px rgba(15, 23, 41, 0.10);
-}
+/* Muotokuva ja tilannekuvan tasot (Jouni 29.11.2026: hahmotelma D ja B:n visualisointi; ei kiertoratoja eikä
+   henkilöä keskipisteenä). Värit --ih-orbit-a/b/c/d ovat visualisoinnin korostusvärit: havainto, ymmärrys, projektio
+   ja päätös (vihreä = ratkaisu, sivuston värisääntö). */
+.ih-portrait { position: relative; width: 300px; height: 340px; }
+.ih-portrait__photo { position: absolute; left: 0; top: 0; width: 300px; height: 340px; }
+.ih-portrait__grid { position: absolute; right: -22px; top: -18px; width: 150px; height: 150px; background-image: radial-gradient(var(--ih-line-strong) 1.2px, transparent 1.5px); background-size: 14px 14px; }
+.ih-portrait__frame { position: absolute; left: 20px; top: 20px; width: 280px; height: 320px; border-radius: 22px; border: 1.5px solid var(--ih-orbit-b); }
+.ih-portrait__img { position: absolute; left: 0; top: 0; width: 280px; height: 320px; object-fit: cover; border-radius: 22px; box-shadow: 0 2px 12px rgba(15, 23, 41, 0.10); }
+.ih-portrait--levels { width: 430px; height: 492px; }
+.ih-portrait--levels .ih-portrait__photo { left: 130px; }
+.ih-sa { position: absolute; left: 0; top: 298px; width: 430px; }
+.ih-sa svg { display: block; width: 100%; height: auto; }
+.ih-sa__p { display: none; }
+.ih-sa__card { fill: var(--ih-surface); stroke: var(--ih-line); }
+.ih-sa__lbl { font-family: var(--ih-font-mono); font-size: 13px; letter-spacing: 0.06em; }
+.ih-sa__p .ih-sa__lbl { font-size: 12px; }
+.ih-sa__t1, .ih-sa__f1 { fill: var(--ih-orbit-a); }
+.ih-sa__t2, .ih-sa__f2 { fill: var(--ih-orbit-b); }
+.ih-sa__t3, .ih-sa__f3 { fill: var(--ih-orbit-c); }
+.ih-sa__t4, .ih-sa__f4 { fill: var(--ih-orbit-d); }
+.ih-sa__s1 { stroke: var(--ih-orbit-a); }
+.ih-sa__s2 { stroke: var(--ih-orbit-b); }
+.ih-sa__s3 { stroke: var(--ih-orbit-c); }
+.ih-sa__s4 { stroke: var(--ih-orbit-d); }
+.ih-sa__cone { opacity: 0.6; }
+.ih-sa__sep { stroke: var(--ih-line); }
+.ih-sa__noise { fill: var(--ih-line-strong); }
+.ih-sa__drift { animation: ih-sa-drift 6s ease-in-out infinite alternate; }
+.ih-sa__pulse { animation: ih-sa-pulse 3.2s ease-in-out infinite; }
+.ih-sa__flow { stroke-dasharray: 4 8; animation: ih-sa-flow 2.4s linear infinite; }
+@keyframes ih-sa-drift { to { transform: translateX(8px); } }
+@keyframes ih-sa-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes ih-sa-flow { to { stroke-dashoffset: -24; } }
+@media (prefers-reduced-motion: reduce) { .ih-sa__drift, .ih-sa__pulse, .ih-sa__flow { animation: none; } }
 
 .ih-highlights { border-top: 1px solid var(--ih-line); border-bottom: 1px solid var(--ih-line); background: var(--ih-surface); }
 .ih-highlights__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding-top: 32px; padding-bottom: 32px; }
@@ -371,8 +376,11 @@ a:hover { color: var(--global-link-color-hover); }
 .ih-cv-hero__role { margin: 0 0 24px; font-family: var(--ih-font-head); font-size: 20px; font-weight: 500; line-height: 1.4; color: var(--ih-head); }
 .ih-cv-hero__lead { margin: 0 0 32px; max-width: 66ch; font-size: 18px; line-height: 1.65; color: var(--ih-muted); text-wrap: pretty; }
 .ih-cv-hero__figure { flex: 1 1 260px; display: flex; justify-content: center; }
-.ih-portrait--sm { width: 260px; height: 260px; }
-.ih-portrait--sm .ih-portrait__img { border-width: 4px; }
+.ih-portrait--sm { width: 236px; height: 266px; }
+.ih-portrait--sm .ih-portrait__photo { width: 236px; height: 266px; }
+.ih-portrait--sm .ih-portrait__frame { left: 16px; top: 16px; width: 220px; height: 250px; border-radius: 18px; }
+.ih-portrait--sm .ih-portrait__img { width: 220px; height: 250px; border-radius: 18px; }
+.ih-portrait--sm .ih-portrait__grid { width: 110px; height: 110px; }
 .ih-facts { display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 0; padding: 0; }
 .ih-facts__item { display: flex; flex-direction: column; gap: 4px; }
 .ih-facts dt { font-family: var(--ih-font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ih-muted); }
@@ -521,8 +529,16 @@ a:hover { color: var(--global-link-color-hover); }
   .ih-container, #main { padding-left: 20px; padding-right: 20px; }
   .ih-hero { gap: 28px; padding-top: 40px; padding-bottom: 48px; }
   .ih-hero__figure { order: -1; flex-basis: 100%; }
-  .ih-portrait { width: 240px; height: 240px; }
-  .ih-portrait__img { border-width: 4px; }
+  .ih-portrait { width: 236px; height: 266px; }
+  .ih-portrait__photo { width: 236px; height: 266px; }
+  .ih-portrait__frame { left: 16px; top: 16px; width: 220px; height: 250px; border-radius: 18px; }
+  .ih-portrait__img { width: 220px; height: 250px; border-radius: 18px; }
+  .ih-portrait__grid { width: 110px; height: 110px; right: -14px; }
+  .ih-portrait--levels { width: 300px; height: auto; }
+  .ih-portrait--levels .ih-portrait__photo { position: relative; left: 32px; }
+  .ih-sa { position: relative; left: 0; top: 0; width: 300px; margin-top: -36px; }
+  .ih-sa__w { display: none; }
+  .ih-sa__p { display: block; }
   .ih-hero__title { font-size: 34px; line-height: 1.08; }
   .ih-hero__lead { font-size: 17px; }
   .ih-actions { flex-direction: column; }
@@ -540,7 +556,9 @@ a:hover { color: var(--global-link-color-hover); }
   .page__title { font-size: 32px; }
   .ih-cv-hero { gap: 28px; padding-top: 40px; padding-bottom: 40px; }
   .ih-cv-hero__figure { order: -1; flex-basis: 100%; }
-  .ih-portrait--sm { width: 200px; height: 200px; }
+  .ih-portrait--sm, .ih-portrait--sm .ih-portrait__photo { width: 196px; height: 222px; }
+  .ih-portrait--sm .ih-portrait__frame { left: 12px; top: 12px; width: 184px; height: 210px; }
+  .ih-portrait--sm .ih-portrait__img { width: 184px; height: 210px; }
   .ih-cv-hero__title { font-size: 38px; }
   .ih-cv-hero__role { font-size: 18px; }
   .ih-cv-hero__lead { font-size: 17px; }
