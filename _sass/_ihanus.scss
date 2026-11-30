@@ -305,6 +305,12 @@ a:hover { color: var(--global-link-color-hover); }
 /* Several links in one card: stacked at the bottom of the card. */
 .ih-card__links { margin-top: auto; display: flex; flex-direction: column; }
 .ih-card .ih-card__links .ih-link { margin-top: 0; }
+/* Usean linkin kortti koko rivin levyisenä: teksti vasemmalla, linkit oikealla listana (Jouni 30.11.2026: vähemmän pystytilaa). */
+.ih-card--wide { grid-column-start: 1; grid-column-end: -1; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: 56px; row-gap: 14px; align-items: start; }
+.ih-card--wide > .ih-card__num, .ih-card--wide > .ih-card__title, .ih-card--wide > .ih-card__text { grid-column-start: 1; grid-column-end: 2; }
+.ih-card--wide > .ih-card__links { grid-column-start: 2; grid-column-end: 3; grid-row-start: 1; grid-row-end: 4; align-self: center; margin-top: 0; }
+.ih-card--wide .ih-card__links .ih-link { justify-content: space-between; gap: 16px; min-height: 48px; border-top: 1px solid var(--ih-line); }
+.ih-card--wide .ih-card__links .ih-link:last-child { border-bottom: 1px solid var(--ih-line); }
 
 .ih-band-wrap { padding-top: 40px; padding-bottom: 40px; }
 .ih-band { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; padding: 40px 44px; border-radius: 20px; background: var(--ih-band-bg); color: var(--ih-band-text); }
@@ -514,6 +520,8 @@ a:hover { color: var(--global-link-color-hover); }
 
 /* ---------- Medium screens ---------- */
 @media (max-width: 900px) {
+  .ih-card--wide { display: flex; }
+  .ih-card--wide > .ih-card__links { align-self: stretch; margin-top: 4px; }
   .ih-cv-row { grid-template-columns: 1fr; gap: 20px; }
   .ih-path__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
   .ih-path__step:nth-child(2n):after { display: none; }

@@ -42,7 +42,7 @@ layout: default
   {% if page.sections %}
   <section class="ih-container ih-cards">
     {% for s in page.sections %}
-    <article class="ih-card">
+    <article class="ih-card{% if s.links %} ih-card--wide{% endif %}">
       <p class="ih-card__num">{{ forloop.index | prepend: '0' }}</p>
       <h2 class="ih-card__title">{{ s.title }}</h2>
       <p class="ih-card__text">{{ s.text }}</p>
