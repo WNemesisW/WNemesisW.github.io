@@ -566,7 +566,7 @@ function draw(anim) {
       '<div class="dpg">' + ks.map(function (k) { return '<div class="dcd" data-id="' + k + '-IH" style="--i:' + (ci++) + '"><div class="dct">' + ico(IC[k], "var(--g-pwr)") + '<span class="dbx"><span class="dhd"><b>' + N[k] + '</b></span><span class="dtx">' + H[k] + '</span>' +
         (PR[k] ? '<span class="dph">● ' + U.prep + ': ' + PR[k] + '</span>' : '') + '</span></div></div>'; }).join("") + '</div>';
     live.innerHTML = U.live_p.replace("%s", U.people).replace("%d", R.length);
-    bind(); return;
+    bind(); syncW(); return;
   }
   var o = vis().filter(function (e) { return e[0] == sel; }).sort(function (a, b) { return b[2] - a[2]; });
   var n = vis().filter(function (e) { return e[1] == sel; }).sort(function (a, b) { return b[2] - a[2]; });
@@ -577,7 +577,14 @@ function draw(anim) {
     '<div class="dcols"><div><div class="dch"><h2 style="color:var(--in)">' + U.on + ' · ' + o.length + '</h2><span>' + U.on_sub + '</span></div>' + (group(o, "o") || '<div class="dmt" style="margin:6px 0">–</div>') + '</div>' +
     '<div><div class="dch"><h2 style="color:var(--g-pwr)">' + U.of + ' · ' + n.length + ' + ' + U.people.toLowerCase() + '</h2><span>' + U.of_sub + '</span></div><div class="dgh">' + sample(0, "var(--g-pwr)") + U.flow + '</div>' + ihc + group(n, "n") + '</div></div>';
   live.innerHTML = U.live.replace("%s", N[sel]).replace("%d", o.length).replace("%d", n.length);
-  bind();
+  bind(); syncW();
+}
+function syncW() {
+  var f = document.querySelector(".fig-w.dfig"), d = info.querySelector(".dhgw");
+  if (!d) { return; }
+  if (!f || !f.getClientRects().length) { d.style.width = ""; d.style.marginLeft = ""; d.style.maxWidth = ""; return; }
+  var fr = f.getBoundingClientRect(), ir = info.getBoundingClientRect();
+  d.style.maxWidth = "none"; d.style.width = Math.round(fr.width) + "px"; d.style.marginLeft = Math.round(fr.left - ir.left) + "px";
 }
 function hl(id) {
   hov = id; ringState();
@@ -608,7 +615,10 @@ ib.addEventListener("click", function () { pin = !pin; lshow(pin); });
 ib.addEventListener("focus", function () { lshow(true); }); ib.addEventListener("blur", function () { if (!pin) { lshow(false); } });
 document.addEventListener("keydown", function (ev) { if (ev.key == "Escape") { pin = false; lshow(false); } });
 document.addEventListener("click", function (ev) { if (!lw.contains(ev.target)) { pin = false; lshow(false); } });
-window.addEventListener("resize", function () { var w = info.clientWidth > 0 && info.clientWidth < 600; if (w !== narrow) { draw(false); } });
+window.addEventListener("resize", function () { var w = info.clientWidth > 0 && info.clientWidth < 600; if (w !== narrow) { draw(false); } else { syncW(); } });
+var FW = document.querySelector(".fig-w.dfig");
+if (FW && window.ResizeObserver) { new ResizeObserver(function () { syncW(); }).observe(FW); }
+if (FW && window.MutationObserver) { new MutationObserver(function () { syncW(); }).observe(FW, { attributes: true, attributeFilter: ["style"] }); }
 ringState(); draw(true);
 })();(function () {
 /* Zoomaus kaikissa tiloissa (Jouni 15.11.2026: myös ilman koko näyttöä): taso 50–300 % tallentuu katsojan omaan
