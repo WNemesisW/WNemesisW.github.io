@@ -363,6 +363,7 @@ html[data-theme="light"] .ov-nm{--g-red:#c86800}
 .dli{display:flex;gap:8px;align-items:center;white-space:nowrap}
 .dlh{grid-column:1/-1;margin:4px 0 0;font-size:12px;color:var(--g-muted);max-width:52ch;white-space:normal}
 .dfig{margin:8px 0 0}.dfig svg{display:block;width:100%;height:auto;margin:0 auto}
+.fig-w.dfig svg{max-width:760px}
 .fig-p.dfig svg{max-width:430px}
 .dsvg .de{fill:none;stroke:var(--g-muted);opacity:.45;transition:opacity .2s}
 .dsvg .de.ds2{stroke-width:1.8}.dsvg .de.ds1{stroke-width:1;stroke-dasharray:4 3}
@@ -391,7 +392,9 @@ html[data-theme="light"] .ov-nm{--g-red:#c86800}
 .dsum .dnm{font-size:16px;font-weight:600;color:var(--g-ink)}
 .dsum .dsub{font-size:12.5px;color:var(--g-ink2);line-height:1.45}
 .dsum .dsub a,.dhome a,.drf a{color:var(--g-accent)}
-.dhg{display:block;margin:0 auto 6px;max-width:680px}
+.dhgw{margin:10px 0 12px;padding:14px 12px;border-radius:20px;border:1px solid var(--line-2);
+ background:radial-gradient(ellipse 60% 70% at 50% 50%,rgba(138,180,240,.07),transparent 72%),var(--c7);box-shadow:inset 0 1px 0 var(--c10),0 18px 44px var(--c11)}
+.dhg{display:block;margin:0 auto;max-width:900px}
 .dhg .dfl{transition:opacity .15s,stroke-width .15s}
 .dhg.hvon .dfl:not(.hv){opacity:.18}.dhg .dfl.hv{stroke-width:3}
 .dhg .dhn{cursor:pointer}.dhg .dhn .db{transition:stroke-width .15s}.dhg .dhn.hv .db{stroke-width:2.6}
@@ -517,11 +520,11 @@ function dayArcs(x, y, rr, w, gap) {
   return o;
 }
 function hourglass(top, bot, c) {
-  var W = narrow ? 400 : 680, mid = W / 2, lim = narrow ? 10 : 99, RG = 36, fl = "", nd = "", dots = "";
+  var S = narrow ? 1 : 1.35, W = narrow ? 400 : 900, mid = W / 2, lim = narrow ? 10 : 99, RG = 36 * S, CR = 23 * S, fl = "", nd = "", dots = "";
   function per(n) { return n > lim ? Math.ceil(n / 2) : n; }
-  function spOf(n) { return Math.min(46, (W - 24) / Math.max(per(n), 1)); }
-  var nr = Math.min(13, Math.min(spOf(top.length), spOf(bot.length)) * 0.42);
-  var y0 = 26, yc = top.length ? 96 + (top.length > lim ? RG : 0) : 30, y1 = yc + 70, Hh = bot.length ? y1 + 26 + (bot.length > lim ? RG : 0) : yc + 34;
+  function spOf(n) { return Math.min(46 * S, (W - 24) / Math.max(per(n), 1)); }
+  var nr = Math.min(13 * S, Math.min(spOf(top.length), spOf(bot.length)) * 0.42);
+  var y0 = 26 * S, yc = top.length ? 96 * S + (top.length > lim ? RG : 0) : 30 * S, y1 = yc + 70 * S, Hh = bot.length ? y1 + 26 * S + (bot.length > lim ? RG : 0) : yc + 34 * S;
   function place(list, ys) {
     var p = per(list.length), sp = spOf(list.length), out = [];
     for (var r = 0; r * p < list.length; r++) {
@@ -535,17 +538,18 @@ function hourglass(top, bot, c) {
       '<g transform="translate(' + (x - 12 * sc).toFixed(1) + ' ' + (y - 12 * sc).toFixed(1) + ') scale(' + sc.toFixed(3) + ')" style="fill:none;stroke:' + t.col + ';stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round">' + t.svg + '</g>' +
       (t.home ? dayArcs(x, y, nr + 3.5, 1.8, 6) : '') + '</g>'; }
   function flow(d, t, i) {
-    fl += '<path class="dfl" data-id="' + t.id + '" d="' + d + '" style="fill:none;stroke:' + t.col + ';stroke-width:' + (t.s == 2 ? 2 : 1.3) + ';opacity:' + (t.s == 0 ? 0.55 : 0.9) + '"' + (t.s == 1 ? ' stroke-dasharray="4 3"' : '') + '/>';
-    if (!RM) { dots += '<circle r="2.3" style="fill:' + t.col + '"><animateMotion dur="' + (t.s == 2 ? 1.8 : 3.4) + 's" begin="' + ((i * 0.37) % 1.8).toFixed(2) + 's" repeatCount="indefinite" path="' + d + '"/></circle>'; }
+    fl += '<path class="dfl" data-id="' + t.id + '" d="' + d + '" style="fill:none;stroke:' + t.col + ';stroke-width:' + ((t.s == 2 ? 2 : 1.3) * (narrow ? 1 : 1.2)).toFixed(2) + ';opacity:' + (t.s == 0 ? 0.55 : 0.9) + '"' + (t.s == 1 ? ' stroke-dasharray="4 3"' : '') + '/>';
+    if (!RM) { dots += '<circle r="' + (2.3 * S).toFixed(1) + '" style="fill:' + t.col + '"><animateMotion dur="' + (t.s == 2 ? 1.8 : 3.4) + 's" begin="' + ((i * 0.37) % 1.8).toFixed(2) + 's" repeatCount="indefinite" path="' + d + '"/></circle>'; }
   }
   place(top, [y0, y0 + RG]).forEach(function (q, i) { var x = q.x.toFixed(1);
-    flow('M' + x + ' ' + (q.y + nr).toFixed(1) + 'C' + x + ' ' + (q.y + 44) + ' ' + mid + ' ' + (yc - 54) + ' ' + mid + ' ' + (yc - 24), q.t, i); nd += node(q.x, q.y, q.t); });
+    flow('M' + x + ' ' + (q.y + nr).toFixed(1) + 'C' + x + ' ' + (q.y + 44 * S).toFixed(1) + ' ' + mid + ' ' + (yc - 54 * S).toFixed(1) + ' ' + mid + ' ' + (yc - CR - 1).toFixed(1), q.t, i); nd += node(q.x, q.y, q.t); });
   place(bot, [y1, y1 + RG]).forEach(function (q, i) { var x = q.x.toFixed(1);
-    flow('M' + mid + ' ' + (yc + 24) + 'C' + mid + ' ' + (yc + 54) + ' ' + x + ' ' + (q.y - 44) + ' ' + x + ' ' + (q.y - nr).toFixed(1), q.t, i + top.length); nd += node(q.x, q.y, q.t); });
-  var cn = '<circle cx="' + mid + '" cy="' + yc + '" r="23" style="fill:var(--g-bg);stroke:var(--g-ink);stroke-width:2"/><g transform="translate(' + (mid - 11) + ' ' + (yc - 11) + ') scale(.9167)" style="fill:none;stroke:var(--g-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round">' + c.svg + '</g>' +
-    (c.home ? dayArcs(mid, yc, 28, 3, 5) : '');
-  if (!narrow) { cn += '<text x="' + (mid + (c.home ? 36 : 32)) + '" y="' + (yc + 5) + '" style="font-size:14px;font-weight:600;fill:var(--g-ink)">' + c.name + '</text>'; }
-  return '<svg class="dhg" viewBox="0 0 ' + W + ' ' + Hh + '" width="100%" aria-hidden="true">' + fl + dots + cn + nd + '</svg>';
+    flow('M' + mid + ' ' + (yc + CR + 1).toFixed(1) + 'C' + mid + ' ' + (yc + 54 * S).toFixed(1) + ' ' + x + ' ' + (q.y - 44 * S).toFixed(1) + ' ' + x + ' ' + (q.y - nr).toFixed(1), q.t, i + top.length); nd += node(q.x, q.y, q.t); });
+  var ci = CR * 0.96, cs = ci / 24;
+  var cn = '<circle cx="' + mid + '" cy="' + yc.toFixed(1) + '" r="' + CR.toFixed(1) + '" style="fill:var(--g-bg);stroke:var(--g-ink);stroke-width:2.2"/><g transform="translate(' + (mid - ci / 2).toFixed(1) + ' ' + (yc - ci / 2).toFixed(1) + ') scale(' + cs.toFixed(3) + ')" style="fill:none;stroke:var(--g-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round">' + c.svg + '</g>' +
+    (c.home ? dayArcs(mid, yc, CR + 5 * S, 3 * S, 5) : '');
+  if (!narrow) { cn += '<text x="' + (mid + CR + (c.home ? 14 : 10) * S).toFixed(1) + '" y="' + (yc + 6).toFixed(1) + '" style="font-size:' + (14 * S).toFixed(1) + 'px;font-weight:600;fill:var(--g-ink)">' + c.name + '</text>'; }
+  return '<div class="dhgw"><svg class="dhg" viewBox="0 0 ' + W + ' ' + Hh.toFixed(1) + '" width="100%" aria-hidden="true">' + fl + dots + cn + nd + '</svg></div>';
 }
 function home(k) {
   return PR[k] ? '<div class="dhome"><svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true">' + dayArcs(11, 11, 8, 2.4, 6) + '</svg><div><b>' + U.prep + ':</b> ' + PR[k] +
