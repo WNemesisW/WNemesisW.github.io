@@ -813,7 +813,7 @@ function drawStatic(){const c=cs();Q=[];QA=[];RADAR.length=0;
  Object.keys(PLOT).forEach(k=>{const p=PLOT[k];CURK=k;TOA=k==='PI';M[k](p[0],p[1],1);TOA=false;CURK=null});
  Q.sort((a,b)=>a[0]-b[0]);const body=Q.map(q=>q[1]).join('');
  QA.sort((a,b)=>a[0]-b[0]);
- return [g1,`${g}${plat}${sweep()}${body}`,`<defs><linearGradient id="zcgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6e6ff" stop-opacity=".6"/><stop offset="1" stop-color="#8ab4f0" stop-opacity=".22"/></linearGradient></defs>${QA.map(q=>q[1]).join('')}${ovl}`]}
+ return [g1,`${g}${plat}${sweep()}${body}`,`<defs><linearGradient id="zcgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6e6ff" stop-opacity=".6"/><stop offset="1" stop-color="#8ab4f0" stop-opacity=".22"/></linearGradient></defs>${sweepA()}${QA.map(q=>q[1]).join('')}${ovl}`]}
 /* muuttuva taso: valitun ja vaiheen liike, häivytys reunoille (staattinen liukuväri, ei maskia), satelliitti ja merkit */
 function drawDyn(){const c=cs();
  const N0=c.steps.length,curK=step>=1&&step<=N0?c.steps[step-1].h.filter(k=>PLOT[k]):[];
@@ -827,7 +827,10 @@ function drawDyn(){const c=cs();
 function camo(x,y,w,d,h,t){/* maastokuvio varuskunnan alustalle */let o='';for(let i=0;i<34;i++){const cx=x+rnd(700+i)*w,cy=y+rnd(800+i)*d,rx=8+rnd(900+i)*16,ry=5+rnd(1000+i)*9,a=Math.round(rnd(1100+i)*180);
   o+=`<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" transform="rotate(${a} ${cx.toFixed(1)} ${cy.toFixed(1)})" fill="${['#4b5a36','#283120','#5c5a37'][i%3]}"/>`}
  return `<clipPath id="zmpc"><polygon points="${pts(t)}"/></clipPath><g clip-path="url(#zmpc)"><g transform="matrix(0.70711 0.40825 -0.70711 0.40825 ${E} ${F-h})" opacity=".85">${o}</g></g>`}
-function sweep(){/* tutkan keila maan tasossa (pyörii, kun varuskunta toimii) */return RADAR.map(([x,y,on])=>`<g transform="matrix(0.70711 0.40825 -0.70711 0.40825 ${E} ${F+5*1})"><circle cx="${x}" cy="${y}" r="52" fill="none" stroke="#9db0c9" stroke-opacity=".35" stroke-width="1"/><circle cx="${x}" cy="${y}" r="30" fill="none" stroke="#9db0c9" stroke-opacity=".25" stroke-width="1"/><path d="M${x} ${y}L${x+52} ${y}A52 52 0 0 0 ${x+36.8} ${y-36.8}Z" fill="#9db0c9" fill-opacity="${on>.3?.28:.08}">${on>.3&&!RM?`<animateTransform attributeName="transform" type="rotate" calcMode="discrete" values="${Array.from({length:24},(_,i)=>(-i*15)+' '+x+' '+y).join(';')}" dur="${(4/on).toFixed(1)}s" repeatCount="indefinite"/>`:''}</path></g>`).join('')}
+function sweep(){/* tutkan kehät maan tasossa kaupunkitasolla (staattiset) */return RADAR.map(([x,y,on])=>`<g transform="matrix(0.70711 0.40825 -0.70711 0.40825 ${E} ${F+5*1})"><circle cx="${x}" cy="${y}" r="52" fill="none" stroke="#9db0c9" stroke-opacity=".35" stroke-width="1"/><circle cx="${x}" cy="${y}" r="30" fill="none" stroke="#9db0c9" stroke-opacity=".25" stroke-width="1"/></g>`).join('')}
+/* tutkan pyörivä keila animaatiotasolla (sulava, Jouni 2.12.: "Tutka nykii hieman"); rajaus länsireunasta, jotta keila ei
+   maalaa suojahallin päälle; varuskunnan pysähtyessä keila haalistuu mallin mukana (mk-MP) */
+function sweepA(){return RADAR.map(([x,y,on])=>`<g class="mk mk-MP"><g transform="matrix(0.70711 0.40825 -0.70711 0.40825 ${E} ${F+5*1})"><clipPath id="zrc"><rect x="${x-37}" y="${y-56}" width="100" height="112"/></clipPath><g clip-path="url(#zrc)"><path d="M${x} ${y}L${x+52} ${y}A52 52 0 0 0 ${x+36.8} ${y-36.8}Z" fill="#9db0c9" fill-opacity="${on>.3?.28:.08}">${on>.3&&!RM?`<animateTransform attributeName="transform" type="rotate" from="0 ${x} ${y}" to="-360 ${x} ${y}" dur="${(4/on).toFixed(1)}s" repeatCount="indefinite"/>`:''}</path></g></g></g>`).join('')}
 function $(i){return document.getElementById(i)}
 function kindTxt(c){return c.kind==='model'?U.k_model:c.hostile?U.k_attack:U.k_outage}
 function capText(c){return esc(U.cap0).replace('%L','<b>'+esc(c.label)+'</b>').replace('%K',esc(kindTxt(c))).replace('%B','<b>'+esc(U.start)+'</b>')}
