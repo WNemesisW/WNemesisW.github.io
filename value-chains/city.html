@@ -355,7 +355,10 @@ html{scrollbar-gutter:stable}
 #cz .zmap{position:relative}
 #cz .zlay{position:relative}#cz #zgnd{display:block;width:100%;height:auto;aspect-ratio:1320/900;max-width:none}
 #cz #zcity,#cz #zanim,#cz #zfx{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;will-change:transform}
-#cz #zanim,#cz #zfx{pointer-events:none}#cz #zfx .bdg,#cz #zanim .plt{pointer-events:auto}#cz .plt.sel .pe{stroke:#e6edf7;stroke-width:2.4}#cz #zcity .mk{cursor:pointer}
+#cz #zanim,#cz #zfx{pointer-events:none}#cz #zfx .bdg,#cz #zanim .plt{pointer-events:auto}#cz .plt.sel .pe{stroke:#e6edf7;stroke-width:2.4}
+/* nykyinen vaihe samassa rivimuodossa kuin muut (Jouni 2.12.: ei päällekkäin-välivaihetta); koko teksti jatkuu riviltä seuraavalle */
+#cz li.cur .zl1{display:block;white-space:normal;line-height:22px}#cz li.cur .zl1>*{display:inline}#cz li.cur .nm,#cz li.cur .zstt{margin-right:8px}
+#cz li.cur .t1{overflow:visible;line-height:1.5}#cz li.cur .ztech{margin-left:8px;font-size:11.5px}#cz #zcity .mk{cursor:pointer}
 /* sähkön pysähtyessä talojen valot sammuvat porrastetusti (b-SA), vakavasti heikentyneenä puolet (h-SA), heikentyneenä neljännes (q-SA) */
 #cz .lw,#cz .lwc,#cz [class^="lwe-"]{transition:fill 1s ease,opacity 1s ease}#cz .lw:nth-child(3n),#cz .lwc:nth-child(3n){transition-delay:.45s}#cz .lw:nth-child(4n+1),#cz .lwc:nth-child(4n+1){transition-delay:.9s}
 #cz .b-SA .lw,#cz .h-SA .lw:nth-child(2n),#cz .q-SA .lw:nth-child(4n){fill:#0d1422;opacity:1}
@@ -885,9 +888,9 @@ function stepList(c){const N=c.steps.length,last=Math.min(seen,N);let o='';
  for(let i=0;i<last;i++){const s=c.steps[i],ks=s.h.filter(k=>PLOT[k]),ef=ks.map(k=>[k,effOf(c,k)]),cur=s.n===step,mx=Math.max(0,...ef.map(e=>e[1][2]));
   const col=mx===2?'#f87171':mx===1?'#fb923c':'#8a97ad',nm=ef.map(e=>`<span class="en" style="--e:${e[1][1]}">${esc(NM[e[0]])}<span class="zsr">: ${esc(e[1][0])}</span></span>`).join(', ');
   const tech=cur&&(s.tech||s.sec)?`<span class="ztech">${esc(s.tech)}${s.tech&&s.sec?' · ':''}${esc(s.sec||'')}</span>`:'';
-  o+=`<li class="${cur?(HIT?'cur hit'+(FRESH?' new':''):'cur pend'+(NEWS?'':' seen')):s.n>step?'fut':''}" style="--c:${col}"><button type="button" class="sti" data-s="${s.n}"${cur?' aria-current="step"':''}><span class="nb">${s.n}</span><span class="zbd"><span class="zl1"><b class="nm">${nm||'–'}</b><span class="zstt">${esc(s.state)}</span>${cur?'':`<span class="t1">${esc(first(s.text))}</span>`}</span>${cur?`<span class="tx">${esc(s.text)}</span>${tech}`:''}</span></button></li>`}
+  o+=`<li class="${cur?(HIT?'cur hit'+(FRESH?' new':''):'cur pend'+(NEWS?'':' seen')):s.n>step?'fut':''}" style="--c:${col}"><button type="button" class="sti" data-s="${s.n}"${cur?' aria-current="step"':''}><span class="nb">${s.n}</span><span class="zbd"><span class="zl1"><b class="nm">${nm||'–'}</b><span class="zstt">${esc(s.state)}</span><span class="t1">${esc(cur?s.text:first(s.text))}</span>${cur?tech:''}</span></span></button></li>`}
  if(seen>N){const sa=stateAt(c,'SA'),cur=step>N,ot=esc(c.out)+(sa.hit&&sa.lv===3&&PR.SA?' <b>'+esc(U.prep)+':</b> '+esc(PR.SA):'');
-  o+=`<li class="out${cur?' cur hit'+(FRESH?' new':''):' fut'}" style="--c:#e6edf7"><button type="button" class="sti" data-s="${N+1}"${cur?' aria-current="step"':''}><span class="nb">✓</span><span class="zbd"><span class="zl1"><b class="nm">${esc(U.outcome)}: ${esc(c.out_h)}</b>${c.dur?`<span class="zstt">${esc(U.dur)} ${esc(c.dur[1])}</span>`:''}${cur?'':`<span class="t1">${esc(c.out)}</span>`}</span>${cur?`<span class="tx">${ot}</span>`:''}</span></button></li>`}
+  o+=`<li class="out${cur?' cur hit'+(FRESH?' new':''):' fut'}" style="--c:#e6edf7"><button type="button" class="sti" data-s="${N+1}"${cur?' aria-current="step"':''}><span class="nb">✓</span><span class="zbd"><span class="zl1"><b class="nm">${esc(U.outcome)}: ${esc(c.out_h)}</b>${c.dur?`<span class="zstt">${esc(U.dur)} ${esc(c.dur[1])}</span>`:''}<span class="t1">${cur?ot:esc(c.out)}</span></span></span></button></li>`}
  return `<div class="zsteps" role="group" aria-label="${esc(U.steps_aria)}"><div class="sh"><span>${esc(U.steps_h)}</span><span id="zstc">${HIT||step>N?Math.min(step,N):step-1} / ${N}</span></div><ol>${o}</ol></div>`}
 function goStep(n){clearTimeout(hitT);HIT=false;step=n;NEWS=n>seen;seen=n===0?0:Math.max(seen,n);render();const c=cs();if(step>=1&&step<=c.steps.length)hitT=setTimeout(applyHit,RM?400:2600)}
 function stop(){if(timer){clearInterval(timer);timer=null}}
