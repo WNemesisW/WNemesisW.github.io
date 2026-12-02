@@ -356,6 +356,10 @@ html{scrollbar-gutter:stable}
 #cz .zlay{position:relative}#cz #zgnd{display:block;width:100%;height:auto;aspect-ratio:1320/900;max-width:none}
 #cz #zcity,#cz #zanim,#cz #zfx{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;will-change:transform}
 #cz #zanim,#cz #zfx{pointer-events:none}#cz #zfx .bdg,#cz #zanim .plt{pointer-events:auto}#cz .plt.sel .pe{stroke:#e6edf7;stroke-width:2.4}
+/* sähkön pysähtyessä talojen valot sammuvat porrastetusti (b-SA), vakavasti heikentyneenä puolet (h-SA), heikentyneenä neljännes (q-SA) */
+#cz .lw{transition:fill 1s ease,opacity 1s ease}#cz .lw:nth-child(3n){transition-delay:.45s}#cz .lw:nth-child(4n+1){transition-delay:.9s}
+#cz .b-SA .lw,#cz .h-SA .lw:nth-child(2n),#cz .q-SA .lw:nth-child(4n){fill:#0d1422;opacity:1}
+@media (prefers-reduced-motion:reduce){#cz .lw{transition:none}}
 #cz .zsr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #cz .ztech{display:block;font-size:11.5px;color:var(--z-muted);margin-top:2px}
 #cz .zns{color:var(--z-ink2)}
@@ -546,7 +550,7 @@ function act(st){if(!st.hit)return 1;if(st.att&&st.lv!==1&&st.lv!==2&&st.lv!==3)
 const E=520,F=60;
 function P(x,y,z){return[0.70711*(x-y)+E,0.40825*(x+y)+F-(z||0)]}
 const pts=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
-let Q=[],QA=[],TOA=false,CURK=null,HIT=false,hitT=null;function add(d,s){(TOA?QA:Q).push([d,CURK?`<g class="mk mk-${CURK}">${s}</g>`:s])}
+let HW=false,Q=[],QA=[],TOA=false,CURK=null,HIT=false,hitT=null;function add(d,s){(TOA?QA:Q).push([d,CURK?`<g class="mk mk-${CURK}">${s}</g>`:s])}
 /* jatkuvasti liikkuvat osat omalle animaatiotasolleen (#zanim), jotta ne eivät pakota kaupunkitasoa piirtymään uudelleen */
 function addA(d,s){QA.push([d,CURK?`<g class="mk mk-${CURK}">${s}</g>`:s])}
 function lift(dep,fn){const q0=Q.length;fn();for(let i=q0;i<Q.length;i++)Q[i][0]=dep+Q[i][0]*1e-4}
@@ -557,8 +561,8 @@ function box(x,y,w,d,h,col,z0,ex){z0=z0||0;const c=[col,shade(col,.62),shade(col
  const t=[P(x,y,z0+h),P(x+w,y,z0+h),P(x+w,y+d,z0+h),P(x,y+d,z0+h)],r=[P(x+w,y,z0),P(x+w,y+d,z0),P(x+w,y+d,z0+h),P(x+w,y,z0+h)],l=[P(x,y+d,z0),P(x+w,y+d,z0),P(x+w,y+d,z0+h),P(x,y+d,z0+h)];
  add(x+w+y+d+z0*.001,`<g ${ex||''}><polygon points="${pts(r)}" fill="${c[2]}"/><polygon points="${pts(l)}" fill="${c[1]}"/><polygon points="${pts(t)}" fill="${c[0]}"/></g>`)}
 function wins(x,y,w,d,h,z0,on,seed,flick){/* ikkunarivit itä- ja eteläseinällä */let o='';const off=1-on;let n=seed||1;
- for(let zz=z0+4;zz<z0+h-4;zz+=7){for(let yy=y+3;yy<y+d-4;yy+=6){n++;const lit=rnd(n)>=off;const q=[P(x+w,yy,zz),P(x+w,yy+3,zz),P(x+w,yy+3,zz+3.5),P(x+w,yy,zz+3.5)];o+=`<polygon points="${pts(q)}" fill="${lit?'#fbbf24':'#0d1422'}" opacity="${lit?.85:1}" ${lit&&flick&&n%5===0?'class="flick"':''}/>`}
-  for(let xx=x+3;xx<x+w-4;xx+=6){n++;const lit=rnd(n)>=off;const q=[P(xx,y+d,zz),P(xx+3,y+d,zz),P(xx+3,y+d,zz+3.5),P(xx,y+d,zz+3.5)];o+=`<polygon points="${pts(q)}" fill="${lit?'#fbbf24':'#0d1422'}" opacity="${lit?.8:1}" ${lit&&flick&&n%7===0?'class="flick"':''}/>`}}
+ for(let zz=z0+4;zz<z0+h-4;zz+=7){for(let yy=y+3;yy<y+d-4;yy+=6){n++;const lit=rnd(n)>=off;const q=[P(x+w,yy,zz),P(x+w,yy+3,zz),P(x+w,yy+3,zz+3.5),P(x+w,yy,zz+3.5)];o+=`<polygon points="${pts(q)}" fill="${lit?'#fbbf24':'#0d1422'}" opacity="${lit?.85:1}" ${lit&&HW?'class="lw"':lit&&flick&&n%5===0?'class="flick"':''}/>`}
+  for(let xx=x+3;xx<x+w-4;xx+=6){n++;const lit=rnd(n)>=off;const q=[P(xx,y+d,zz),P(xx+3,y+d,zz),P(xx+3,y+d,zz+3.5),P(xx,y+d,zz+3.5)];o+=`<polygon points="${pts(q)}" fill="${lit?'#fbbf24':'#0d1422'}" opacity="${lit?.8:1}" ${lit&&HW?'class="lw"':lit&&flick&&n%7===0?'class="flick"':''}/>`}}
  add(x+w+y+d+.002,o)}
 function cyl(cx,cy,r,h,col,z0,ex){z0=z0||0;const b=P(cx,cy,z0),t=P(cx,cy,z0+h),ry=r*.577;
  add(cx+cy+r*1.2,`<g ${ex||''}><path d="M${b[0]-r} ${b[1]}A${r} ${ry} 0 0 0 ${b[0]+r} ${b[1]}L${t[0]+r} ${t[1]}A${r} ${ry} 0 0 1 ${t[0]-r} ${t[1]}Z" fill="${shade(col,.55)}"/><ellipse cx="${t[0]}" cy="${t[1]}" rx="${r}" ry="${ry}" fill="${col}"/></g>`)}
@@ -799,26 +803,30 @@ function drawStatic(){const c=cs();Q=[];QA=[];RADAR.length=0;
   const t=[P(x,y,h),P(x+w,y,h),P(x+w,y+d,h),P(x,y+d,h)],r=[P(x+w,y,0),P(x+w,y+d,0),P(x+w,y+d,h),P(x+w,y,h)],l=[P(x,y+d,0),P(x+w,y+d,0),P(x+w,y+d,h),P(x,y+d,h)];
   const edge=`stroke="${shade(col,1.6)}" stroke-width="1"`;
   plat+=`<g class="plt pl-${k}" data-k="${k}" style="cursor:pointer"><polygon points="${pts(r)}" fill="${shade(col,.6)}"/><polygon points="${pts(l)}" fill="${shade(col,.8)}"/><polygon points="${pts(t)}" fill="${col}"/>${k==='MP'?camo(x,y,w,d,h,t):''}<g class="zov"><polygon points="${pts(t)}" fill="rgba(60,8,16,.5)"/><polygon points="${pts(t)}" fill="none" stroke="#f87171" stroke-opacity=".13" stroke-width="13" stroke-linejoin="round"/><polygon points="${pts(t)}" fill="none" stroke="#f87171" stroke-opacity=".3" stroke-width="6" stroke-linejoin="round"/><polygon points="${pts(t)}" fill="none" stroke="#fca5a5" stroke-width="1.4"/></g><polygon class="pe" points="${pts(t)}" fill="none" ${edge}/></g>`});
- /* asuinalueet: väljemmin */let id=0;HOME.forEach(h=>{for(let yy=h[1]+10;yy<h[1]+h[3]-16;yy+=26)for(let xx=h[0]+10;xx<h[0]+h[2]-16;xx+=25){id++;if(rnd(id)<.22)continue;
-  if(rnd(id+5)<.12){box(xx,yy,14,14,22,'#4a5570');wins(xx,yy,14,14,22,0,homesOn,id*7)}else{gable(xx,yy,12,11,7,5,'#59627a',rnd(id+2)<.5?'#3d4a63':'#4f5d78');const p=P(xx+12,yy+5,3);add(xx+yy+23.01,`<rect x="${p[0]-1}" y="${p[1]-2}" width="2.4" height="2.4" fill="${rnd(id+9)<homesOn?'#fbbf24':'#0d1422'}"/>`)}
+ /* asuinalueet: väljemmin; sähkön pysähtyessä valot sammuvat (luokka lw, Jouni 2.12.) */HW=true;let id=0;HOME.forEach(h=>{for(let yy=h[1]+10;yy<h[1]+h[3]-16;yy+=26)for(let xx=h[0]+10;xx<h[0]+h[2]-16;xx+=25){id++;if(rnd(id)<.22)continue;
+  if(rnd(id+5)<.12){box(xx,yy,14,14,22,'#4a5570');wins(xx,yy,14,14,22,0,homesOn,id*7)}else{gable(xx,yy,12,11,7,5,'#59627a',rnd(id+2)<.5?'#3d4a63':'#4f5d78');const p=P(xx+12,yy+5,3);add(xx+yy+23.01,`<rect x="${p[0]-1}" y="${p[1]-2}" width="2.4" height="2.4" ${rnd(id+9)<homesOn?'fill="#fbbf24" class="lw"':'fill="#0d1422"'}/>`)}
   if(rnd(id+11)<.14)tree(xx+18,yy+18,.8)}});
 
  /* ympäröivä kaupunki: matalia kortteleita, taloja ja puita, häivytetään reunoille (peite) */
  let sid=0;const riverY=x=>x<0?305:x>1100?362:300+x*0.05;
  for(let yy=-420;yy<1080;yy+=46)for(let xx=-560;xx<1560;xx+=46){sid++;if(xx>-20&&xx<1120&&yy>-20&&yy<720)continue;if(Math.abs(yy-riverY(xx))<56)continue;
   if([385,145,700,-60].some(v=>Math.abs(yy+10-v)<22)||[225,720,470,-200,1250].some(v=>Math.abs(xx+10-v)<22))continue;const r=rnd(sid+900);if(r<.28)continue;
-  if(r<.6){gable(xx,yy,14,12,8,5,'#323a4f','#2a3348');const p=P(xx+14,yy+6,3);add(xx+yy+26.01,`<rect x="${p[0]-1}" y="${p[1]-2}" width="2.2" height="2.2" fill="${rnd(sid+3)<homesOn*.45?'#d9a521':'#0d1422'}"/>`)}
+  if(r<.6){gable(xx,yy,14,12,8,5,'#323a4f','#2a3348');const p=P(xx+14,yy+6,3);add(xx+yy+26.01,`<rect x="${p[0]-1}" y="${p[1]-2}" width="2.2" height="2.2" ${rnd(sid+3)<homesOn*.45?'fill="#d9a521" class="lw"':'fill="#0d1422"'}/>`)}
   else if(r<.78){const h=8+rnd(sid+5)*16;box(xx,yy,26,22,h,'#283146');if(homesOn>0&&rnd(sid+7)<.4)wins(xx,yy,26,22,h,0,homesOn*.35,sid*3)}
   else{tree(xx+8,yy+8,1);tree(xx+20,yy+16,.9)}}
+ HW=false;
  Object.keys(PLOT).forEach(k=>{const p=PLOT[k];CURK=k;TOA=k==='PI';M[k](p[0],p[1],1);TOA=false;CURK=null});
  Q.sort((a,b)=>a[0]-b[0]);const body=Q.map(q=>q[1]).join('');
  QA.sort((a,b)=>a[0]-b[0]);
  return [g1,`${g}${plat}${sweep()}${body}`,`<defs><linearGradient id="zcgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6e6ff" stop-opacity=".6"/><stop offset="1" stop-color="#8ab4f0" stop-opacity=".22"/></linearGradient></defs>${sweepA()}${QA.map(q=>q[1]).join('')}${ovl}`]}
 /* muuttuva taso: valitun ja vaiheen liike, häivytys reunoille (staattinen liukuväri, ei maskia), satelliitti ja merkit */
+/* talojen valot sähkön vaikutustason mukaan: pysähtynyt kaikki pois, vakavasti heikentynyt puolet, heikentynyt neljännes;
+   reitti, kohde tai tuntematon vaikutus ei sammuta valoja (lähde ei kerro vaikutusta sähkön saantiin) */
+function lights(st){return !st.hit?[]:st.lv===3?['b-SA']:st.lv===2?['h-SA']:st.lv===1?['q-SA']:[]}
 function drawDyn(){const c=cs();
  const N0=c.steps.length,curK=step>=1&&step<=N0?c.steps[step-1].h.filter(k=>PLOT[k]):[];
  let mv=curK.map(k=>`<g class="fx fx-${k}">${flowsFor(k)}</g>`).join('');if(sel&&curK.indexOf(sel)<0&&!gone(stateAt(c,sel)))mv+=`<g class="fx">${flowsFor(sel)}</g>`;
- const rootCls=Object.keys(PLOT).filter(k=>{const v=vis(c,k);return gone(v)}).map(k=>'g-'+k).concat(Object.keys(PLOT).filter(k=>{const v=vis(c,k);return limited(v)&&v.first===step}).map(k=>'l-'+k)).join(' ');
+ const rootCls=Object.keys(PLOT).filter(k=>{const v=vis(c,k);return gone(v)}).map(k=>'g-'+k).concat(Object.keys(PLOT).filter(k=>{const v=vis(c,k);return limited(v)&&v.first===step}).map(k=>'l-'+k)).concat(lights(vis(c,'SA'))).join(' ');
  let top='';
  Object.keys(PLOT).forEach(k=>{const st=vis(c,k),[x,y]=badgeXY(k),col=bdCol(st),gn=gone(st);
   top+=`<g class="bdg${sel===k?' on':''}" data-k="${k}" tabindex="0" role="button" aria-pressed="${sel===k}" aria-label="${esc(NM[k])}: ${esc(lvLabel(st))}"><line x1="${x}" y1="${y+14}" x2="${x}" y2="${y+26}" stroke="#3b4a66"/>${gn?`<circle cx="${x}" cy="${y}" r="17" fill="none" stroke="#f87171" stroke-opacity=".3" stroke-width="5"/>`:''}<circle class="bc${gn?' bgl':''}" cx="${x}" cy="${y}" r="14" fill="#0b111d" stroke="${col}" stroke-width="${st.hit?2.2:1.3}" ${st.hit&&st.lv===1?'stroke-dasharray="4 3"':''}/>`+
@@ -842,7 +850,7 @@ function applyHit(){HIT=true;const c=cs(),sv=$('zlay'),N=c.steps.length;const cp
  const sc=$('zstc');if(sc&&step<=N)sc.textContent=step+' / '+N;
  const lv=$('zlive');if(lv&&step>=1&&step<=N)lv.textContent=plain(bannerFor(c,step));
  if(!sv||!sv.classList||step<1||step>N)return;
- c.steps[step-1].h.filter(k=>PLOT[k]).forEach(k=>{const st=stateAt(c,k);if(gone(st))sv.classList.add('g-'+k);else if(limited(st))sv.classList.add('l-'+k);
+ c.steps[step-1].h.filter(k=>PLOT[k]).forEach(k=>{const st=stateAt(c,k);if(gone(st))sv.classList.add('g-'+k);else if(limited(st))sv.classList.add('l-'+k);if(k==='SA')lights(st).forEach(x=>sv.classList.add(x));
   const b=document.querySelector('#zfx .bdg[data-k="'+k+'"] .bc');if(b){b.setAttribute('stroke',bdCol(st));b.setAttribute('stroke-width','2.4');if(gone(st)&&b.insertAdjacentHTML){const[x,y]=badgeXY(k);b.insertAdjacentHTML('beforebegin',`<circle cx="${x}" cy="${y}" r="17" fill="none" stroke="#f87171" stroke-opacity=".3" stroke-width="5" class="fade-in"/>`)}}
   const gi=document.querySelector('#zfx .bdg[data-k="'+k+'"] .gi');if(gi&&gi.style)gi.style.stroke=gone(st)?'#f87171':'#e6edf7';
   const nb=document.querySelector('#zfx .bdg[data-k="'+k+'"]');if(nb&&nb.insertAdjacentHTML){const[x,y]=badgeXY(k);nb.insertAdjacentHTML('beforeend',`<g style="pointer-events:none" class="fade-in">${st.lv===3?`<line x1="${x-10}" y1="${y+10}" x2="${x+10}" y2="${y-10}" stroke="#f87171" stroke-width="2.4"/>`:''}<circle cx="${x+15}" cy="${y-13}" r="8" fill="#0b111d" stroke="${bdCol(st)}" stroke-width="1.4"/><text x="${x+15}" y="${y-9.6}" text-anchor="middle" style="fill:#e6edf7;font-size:10px;font-weight:700">${st.first}</text></g>`)}})}
