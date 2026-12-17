@@ -348,95 +348,69 @@ html[data-theme="light"] .ov-nm{--g-red:#c86800}
 
 /* Ingressi kaikilla OT-sivuilla samoin: yksi kappale aksenttiviivalla (Jouni 17.12.2026) */
 .ph p.sub{font-size:17px;line-height:1.55;color:var(--g-ink);border-left:3px solid var(--g-accent);padding:2px 0 2px 16px;max-width:820px;margin:12px 0 0}
-.ot-map{margin:14px 0 0;padding:10px 18px 16px;border-radius:18px;border:1px solid var(--g-line);
- background:radial-gradient(circle at 1px 1px,var(--g-line) 1px,transparent 1.2px) 0 0/22px 22px,var(--g-gnd)}
-.ot-band{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--g-line)}
-.ot-band:first-child{border-top:0}
+.ot-map{position:relative;margin:14px 0 0;padding:10px 18px 16px;border-radius:18px;border:1px solid var(--g-line);background:var(--g-gnd)}
+.ot-band{position:relative;z-index:1;display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid var(--g-line)}
+.ot-band:first-of-type{border-top:0}
 .ot-bk{font-size:11px;font-weight:650;letter-spacing:.13em;color:var(--g-accent)}.ot-fb .ot-bk{color:var(--g-muted)}
 .ot-bn{font-size:16.5px;font-weight:650;line-height:1.3;margin-top:2px}
-.ot-cards{display:flex;flex-wrap:wrap;gap:10px}
-.ot-c{position:relative;flex:0 0 calc((100% - 20px) / 3);min-width:0;background:var(--g-panel);border:1px solid var(--g-line);border-radius:10px;padding:9px 12px 10px;
+.ot-cards{display:flex;flex-wrap:wrap;gap:28px 26px}
+.ot-c{position:relative;flex:0 0 calc((100% - 52px) / 3);min-width:0;background:var(--g-panel);border:1px solid var(--g-line);border-radius:10px;padding:9px 12px 10px;
  cursor:pointer;outline:none;transition:opacity .4s ease,border-color .3s,box-shadow .3s}
 .ot-c:hover{border-color:var(--g-accent)}.ot-c:focus-visible{box-shadow:0 0 0 3px var(--g-ink)}
-.ot-fa{background:var(--g-gnd);border-style:dashed}
-.ot-no{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--g-accent);min-height:18px}
+.ot-fa{border-style:dashed}
+.ot-no{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--g-accent);min-height:18px}
 .ot-fa .ot-no{color:var(--g-muted);text-transform:uppercase}
 .ot-ct{font-weight:650;line-height:1.3;margin-top:2px}.ot-cx{font-size:13px;color:var(--g-ink2);margin-top:4px;line-height:1.45}
-.ot-rq{font-size:11.5px;color:var(--g-muted);margin-top:7px}
-.ot-rq b{display:inline-block;border:1px solid var(--g-line);border-radius:999px;padding:0 6px;margin:0 0 0 3px;font-weight:600;color:var(--g-ink2)}
-.ot-loop{margin:4px 0 6px 184px;font-size:13px;font-style:italic;color:var(--g-muted)}
-.ot-bds{display:none;margin-left:auto;gap:4px}
-.ot-bd{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:700;
- color:var(--g-bg);letter-spacing:0;animation:stepin .6s ease var(--d) both}
-.ot-bd.k-hit,.ot-lgd.k-hit{background:var(--g-red);fill:var(--g-red)}.ot-bd.k-deg,.ot-lgd.k-deg{background:var(--g-pwr);fill:var(--g-pwr)}
-.ot-bd.k-fix,.ot-lgd.k-fix{background:var(--g-green);fill:var(--g-green)}
-#i-scn:checked~.inner .ot-bds{display:inline-flex}
-#i-scn:checked~.inner .sk-hit::after,#i-scn:checked~.inner .sk-deg::after{content:"";position:absolute;inset:-4px;border-radius:13px;border:2.5px solid var(--g-red);
- pointer-events:none;animation:stepin .6s ease var(--dk,0s) both}
-#i-scn:checked~.inner .sk-deg::after{border-color:var(--g-pwr)}
-.num.k-hit{background:var(--g-red);color:var(--g-bg)}.num.k-deg{background:var(--g-pwr);color:var(--g-bg)}.num.k-fix{background:var(--g-green);color:var(--g-bg)}
-.ot-key{display:inline-block;width:22px;height:12px;border-radius:4px;border:1px solid var(--g-line)}
-.ot-key-sel{box-shadow:0 0 0 2px var(--g-ink)}.ot-key-pre{box-shadow:0 0 0 2px var(--g-accent)}.ot-key-post{border:1.5px dashed var(--g-accent)}
+.ot-loop{position:relative;margin:4px 0 6px 184px;font-size:13px;font-style:italic;color:var(--g-muted)}
+.as-arr{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
+.as-ar{fill:none;stroke:var(--g-accent);stroke-width:2;stroke-linecap:round;opacity:.9}.as-hdp{fill:var(--g-accent)}
+.as-st{margin-top:8px;font-size:11.5px;font-weight:650;color:var(--g-muted)}.as-st:empty{display:none}
+.ot-c.as-done{border-color:var(--g-green);background:color-mix(in srgb,var(--g-green) 12%,var(--g-panel))}.as-done .as-st{color:var(--g-green)}
+.ot-c.as-ready{border-color:var(--g-accent);box-shadow:0 0 0 2px var(--g-accent)}.as-ready .as-st{color:var(--g-accent)}
+.ot-c.as-wait{background:var(--g-gnd)}.as-wait .ot-ct,.as-wait .ot-cx,.as-wait .ot-no{color:var(--g-muted)}
+.as-pp{margin-top:8px;font-size:12px;font-weight:600;color:var(--g-muted)}
+.as-prog p{margin:0 0 6px;font-size:14px;color:var(--g-ink2)}.as-prog b{font-size:22px;color:var(--g-ink)}
+.as-bar{height:6px;border-radius:3px;background:var(--g-line);overflow:hidden;margin-bottom:14px}
+.as-bar i{display:block;height:100%;width:0;background:var(--g-green);transition:width .3s}
+.caps p.as-how{font-size:13.5px;color:var(--g-ink2);margin:0 0 16px}
+.as-next{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:6px}
+.as-next>li{border-left:3px solid var(--g-accent);padding:4px 10px;background:var(--g-panel);border-radius:0 8px 8px 0}
+.as-next>li>p{margin:0;font-size:13.5px;color:var(--g-ink2)}
+.as-go{font:inherit;font-size:14px;font-weight:600;color:var(--g-ink);background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.as-go:hover{color:var(--g-accent)}.as-go b{color:var(--g-accent);margin-right:6px}
+.as-rp{margin:0 0 16px}.as-reset{background:transparent;color:var(--g-ink2);font:inherit;font-size:13px}
+.caps p.as-note{font-size:12.5px;color:var(--g-muted);margin:0}
+.as-mark{display:inline-flex;margin:12px 0 0;padding:7px 14px;border-radius:999px;border:1px solid var(--g-accent);background:var(--g-accent);color:var(--g-bg);
+ font:inherit;font-size:13.5px;font-weight:650;cursor:pointer}
+.as-mark[aria-pressed="true"]{background:transparent;color:var(--g-green);border-color:var(--g-green)}
 .ot-biz{margin-top:12px;padding:10px 12px;border-left:3px solid var(--g-accent);background:color-mix(in srgb,var(--g-accent) 8%,transparent);border-radius:0 8px 8px 0}
-.caps .ot-biz p{margin:0;color:var(--g-ink)}.caps .ot-biz p+p{margin-top:4px}
+.caps .ot-biz p{margin:0;color:var(--g-ink)}
 .caps .ot-mh{font-size:11px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:var(--g-muted);margin:14px 0 6px}
 .caps .ot-biz .ot-mh{margin:0 0 4px;color:var(--g-accent)}
 .ot-more{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13.5px}
 .ot-more li{color:var(--g-muted)}.ot-more a{color:var(--g-accent)}.ot-ext{font-size:11px}
-.ot-h3{font-size:15px;margin:0 0 6px}.ot-rel{margin-top:14px}
-.ot-read{margin:0;padding-left:18px;display:grid;gap:7px}
-.ot-read a{color:var(--g-accent)}.steps b,.ot-aff b{color:var(--g-ink)}
+.ot-h3{font-size:15px;margin:0 0 6px}
+.ot-aff b{color:var(--g-ink)}
 .caps .ot-cph{font-size:11px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:var(--g-accent);margin-bottom:4px}
-.caps p.ot-chips{margin-top:8px}
-.ot-chip{display:inline-block;font-size:11.5px;line-height:1.5;color:var(--g-muted);border:1px solid var(--g-line);border-radius:999px;
- padding:0 7px;margin:3px 4px 0 0;text-decoration:none;white-space:nowrap}
-.ot-chip:hover{color:var(--g-accent);border-color:var(--g-accent)}
 .caps .ot-aff{margin-top:10px;font-size:13.5px;color:var(--g-ink2)}
 .caps .ot-ft2{color:var(--g-ink2)}
 .ot-lk{color:var(--g-accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .caps .ot-bkp{margin-top:14px;font-size:13px}.ot-bkp .ot-fine{display:block;margin-top:6px}
-.ot-bk2,.ot-bkl{display:inline-flex;padding:4px 12px;border-radius:999px;border:1px solid var(--g-line);cursor:pointer;font-weight:600}
+.ot-bkl{display:inline-flex;padding:4px 12px;border-radius:999px;border:1px solid var(--g-line);cursor:pointer;font-weight:600}
 .ot-fine{color:var(--g-muted)}
-.atk{display:flex;gap:10px;margin:14px 0 0}
-.atkbtn{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid var(--g-red);color:var(--g-red);font-weight:650;cursor:pointer;background:transparent}
-.atkbtn:hover{background:var(--g-red);color:var(--g-onred)}
-.atkback{display:none;padding:8px 16px;border-radius:999px;border:1px solid var(--g-line);cursor:pointer;font-weight:600}
-#i-scn:checked~.inner .atkbtn{display:none}#i-scn:checked~.inner .atkback{display:inline-flex}
-#i-scn:focus-visible~.inner .atkbtn,#i-m:focus-visible~.inner .atkback{outline:2px solid var(--g-ink);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.ot-bd,.ot-c::after{animation:none!important}}
 @media (min-width:1000px){.ot-g{display:flex;gap:28px;align-items:flex-start}
  .ot-g .ot-map{flex:1 1 auto;min-width:0}
- .ot-g .caps{flex:0 0 340px;margin-top:14px;position:sticky;top:76px;max-height:calc(100vh - 90px);overflow:auto}
- .ot-g .steps{grid-template-columns:1fr;gap:12px}}
-@media (max-width:849px){.ot-c{flex-basis:calc((100% - 10px) / 2)}}
+ .ot-g .caps{flex:0 0 350px;margin-top:14px;position:sticky;top:76px;max-height:calc(100vh - 90px);overflow:auto}}
+@media (max-width:849px){.ot-c{flex-basis:calc((100% - 26px) / 2)}}
 @media (max-width:699px){.ot-map{padding:6px 10px 12px;margin:14px -6px 0}.ot-band{grid-template-columns:1fr;gap:8px}.ot-c{flex-basis:100%}
- .ot-loop{margin-left:0}}
+ .ot-cards{gap:22px}.ot-loop{margin-left:0}}
 .srcp section{margin-top:22px}.srcp h2{font-size:18px;margin:0 0 8px}.srcp h3{font-size:14.5px;margin:14px 0 6px}
 .srcp ul,.srcp ol{margin:0;padding-left:20px;display:grid;gap:5px;font-size:14px;grid-template-columns:minmax(0,1fr)}
 .srcp li{min-width:0;overflow-wrap:anywhere}
 .srcp a{color:var(--g-accent)}
 
-.sp-stats{margin:14px 0 0;font-size:13px;color:var(--g-muted);letter-spacing:.02em}
-.sp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;margin-top:14px}
-.sp-grid3{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-.sp-card{background:var(--g-panel);border:1px solid var(--g-line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.sp-card:target{box-shadow:0 0 0 2px var(--g-accent)}
-.sp-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--g-muted)}
-.sp-type{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g-accent);border:1px solid var(--g-accent);border-radius:999px;padding:1px 8px}
-.srcp h3.sp-t{font-size:16.5px;margin:2px 0 0;line-height:1.3}
-.sp-used{margin:0;color:var(--g-ink2);font-size:14px}
-.sp-strip{display:inline-flex;gap:3px;margin:4px 0 2px}
-.sp-strip i{font-style:normal;width:22px;height:18px;border-radius:4px;border:1px solid var(--g-line);font-size:10.5px;font-weight:700;color:var(--g-muted);
- display:inline-flex;align-items:center;justify-content:center}
-.sp-strip i.on{background:var(--g-accent);border-color:var(--g-accent);color:var(--g-bg)}
-.sp-uh{margin:6px 0 0;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g-muted)}
-.sp-uses{margin:0;display:flex;flex-wrap:wrap;gap:5px}
-.srcp a.sp-use{font-size:12px;border:1px solid var(--g-line);border-radius:999px;padding:1px 8px;color:var(--g-ink2);text-decoration:none}
-.srcp a.sp-use:hover{border-color:var(--g-accent);color:var(--g-accent)}.srcp a.sp-use.k-f{border-style:dashed}.srcp a.sp-use.k-s{border-color:var(--g-red);color:var(--g-red)}
-.sp-open{margin:auto 0 0;padding-top:6px;font-size:13.5px;font-weight:600}.sp-open a{color:var(--g-accent)}
 .sp-lang{font-weight:400;color:var(--g-muted)}
-.sp-full{margin:4px 0 0;font-size:12px;color:var(--g-muted);line-height:1.45;overflow-wrap:anywhere}
-.sp-mx-w{overflow-x:auto;margin-top:14px;border:1px solid var(--g-line);border-radius:14px;background:var(--g-panel)}
+.sp-mx-w{overflow-x:auto;margin-top:22px;border:1px solid var(--g-line);border-radius:14px;background:var(--g-panel)}
 .sp-mx{border-collapse:collapse;width:100%;font-size:13px;min-width:760px}
 .sp-mx th,.sp-mx td{border-bottom:1px solid var(--g-line);padding:8px 8px;text-align:center;vertical-align:middle}
 .sp-mx thead th{font-size:11px;letter-spacing:.1em;color:var(--g-muted);font-weight:700}
@@ -446,20 +420,10 @@ html[data-theme="light"] .ov-nm{--g-red:#c86800}
 .sp-mx tr>:first-child{position:sticky;left:0;z-index:1;background:var(--g-panel)}
 @media (max-width:699px){.sp-mx tbody th{min-width:170px;max-width:190px}}
 .srcp a.sp-no{display:inline-block;margin:2px;padding:1px 7px;border-radius:999px;background:var(--g-accent);color:var(--g-bg);font-weight:700;font-size:11.5px;text-decoration:none}
-.srcp a.sp-fno{background:transparent;color:var(--g-ink2);border:1px dashed var(--g-muted);font-weight:600}.srcp a.sp-sno{background:var(--g-red)}
-.sp-compact .sp-used{font-size:13px}
-.sp-c{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;margin-top:6px;align-items:start}
-.sp-shelf{position:sticky;top:76px;display:grid;gap:10px}
-.sp-ph{margin-top:14px;border-left:2px solid var(--g-line);padding-left:16px}
-.srcp .sp-ph h3{display:flex;align-items:center;gap:10px;font-size:16px;margin:0 0 8px}
-.sp-ph h3 span{width:26px;height:26px;border-radius:50%;background:var(--g-accent);color:var(--g-bg);display:inline-flex;align-items:center;justify-content:center;font-size:13px;margin-left:-30px}
-.srcp .sp-ph ol{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.sp-ph>ol>li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;background:var(--g-panel);border:1px solid var(--g-line);border-radius:12px;padding:10px 12px}
-.sp-ph>ol>li p{margin:3px 0 6px;color:var(--g-ink2);font-size:13.5px}
-.sp-cn{font-weight:700;color:var(--g-accent);font-size:13px;text-decoration:none}
+.srcp a.sp-fno{background:transparent;color:var(--g-ink2);border:1px dashed var(--g-muted);font-weight:600}
+.srcp ol.sp-refs{gap:10px;color:var(--g-ink2)}
+.sp-refs li:target{color:var(--g-ink)}
 .sp-rel{margin-top:6px}
-@media (max-width:899px){.sp-c{grid-template-columns:1fr}.sp-shelf{position:static}}
-@media (max-width:499px){.sp-grid,.sp-grid3{grid-template-columns:1fr}}
 
 .in-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .in-grid3{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
@@ -479,11 +443,11 @@ html[data-theme="light"] .ov-nm{--g-red:#c86800}
 .srcp .in-sec>h2{margin:0 -18px 16px;padding:14px 18px;border-bottom:1px solid var(--g-line);font-size:19px;display:flex;gap:10px;align-items:center}
 .srcp .in-sec>h2::before{content:"";flex:none;width:10px;height:10px;border-radius:3px;background:var(--g-accent)}
 @media (max-width:499px){.in-sec{padding:0 12px 12px}.srcp .in-sec>h2{margin:0 -12px 12px;padding:12px}}
-.in-layers{margin:22px 0 30px;display:flex;flex-direction:column;align-items:stretch}
+.in-layers{margin:22px 0 12px;display:flex;flex-direction:column;align-items:stretch}
 .in-lay{position:relative;margin:0 calc(var(--k) * 30px) 18px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px;align-items:center;
  background:var(--g-panel);border:1px solid var(--g-line);border-radius:14px;padding:14px 18px}
-.in-lay::after{content:"";position:absolute;left:50%;bottom:-15px;width:2px;height:10px;background:var(--g-ink2);opacity:.6}
-.in-lay::before{content:"";position:absolute;left:calc(50% - 4px);bottom:-17px;border:5px solid transparent;border-top-color:var(--g-ink2);opacity:.6;border-bottom:0}
+.in-lay:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-15px;width:2px;height:10px;background:var(--g-ink2);opacity:.6}
+.in-lay:not(:last-child)::before{content:"";position:absolute;left:calc(50% - 4px);bottom:-17px;border:5px solid transparent;border-top-color:var(--g-ink2);opacity:.6;border-bottom:0}
 .in-lay-last{border-color:var(--g-accent)}
 .in-lh b{display:block;font-size:15px;color:var(--g-ink)}
 .in-lh span{font-size:12.5px;color:var(--g-ink2)}
@@ -493,12 +457,7 @@ html[data-theme="light"] .ov-nm{--g-red:#c86800}
 .srcp a.in-chip:hover{background:var(--g-accent);color:var(--g-bg)}
 .in-chip-x{border-color:var(--g-line);color:var(--g-ink2)}
 .srcp a.in-chip-go{background:var(--g-accent);color:var(--g-bg)}
-.in-applies{text-align:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--g-ink2);margin:-2px 0 10px}
-.in-grps{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px}
-.in-grp{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:10px 14px;border-radius:14px;
- border:1px solid var(--g-line);background:var(--g-bg);color:var(--g-ink);font-weight:650;font-size:14.5px;text-decoration:none}
-@media (max-width:760px){.in-lay{grid-template-columns:1fr;margin-left:calc(var(--k) * 10px);margin-right:calc(var(--k) * 10px);gap:8px}
- .in-grps{grid-template-columns:1fr;gap:8px}}
+@media (max-width:760px){.in-lay{grid-template-columns:1fr;margin-left:calc(var(--k) * 10px);margin-right:calc(var(--k) * 10px);gap:8px}}
 @media (max-width:499px){.in-grid,.in-grid3,.srcp ol.in-spec{grid-template-columns:1fr}}
 @media print {
   html[data-theme="dark"] { --bg: #f5f7fb; --panel: rgba(255, 255, 255, .9); --panel-2: rgba(248, 250, 252, .95); --line: rgba(15, 23, 42, .10); --line-2: rgba(15, 23, 42, .18);
@@ -519,11 +478,11 @@ html[data-theme="light"] .ov-nm{--g-red:#c86800}
 <div class="inner srcp inp">
 <div class="topbar"><a class="home" href="https://www.ihanus.eu/">← www.ihanus.eu</a><div class="tools"><div class="lang" role="group" aria-label="Kieli"><a href="johdanto.html" lang="fi" hreflang="fi" aria-current="page">FI</a><a href="introduktion.html" lang="sv" hreflang="sv">SV</a><a href="introduction.html" lang="en" hreflang="en">EN</a></div><button type="button" class="theme" id="theme" aria-label="Vaihda teema" title="Vaihda teema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="t-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="t-moon" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button><div class="zm" role="group" aria-label="Zoomaus" hidden><button type="button" class="theme" data-z="-1" aria-label="Loitonna" title="Loitonna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="zi" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M8 11h6"/></svg></button><button type="button" class="zr" data-z="0" aria-label="Palauta koko" title="Palauta koko">100 %</button><button type="button" class="theme" data-z="1" aria-label="Lähennä" title="Lähennä"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="zi" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></button></div><button type="button" class="theme" id="fs" hidden aria-pressed="false" aria-label="Koko näyttö" title="Koko näyttö" data-on="Koko näyttö" data-off="Poistu koko näytöstä"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="fs-max" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="fs-min" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg></button></div></div>
 <header class="ph"><div class="eyebrow">OT-tietoturva vaiheittain · Teollisuus</div><h1>Johdanto: teollisuuden OT- ja IoT-ympäristö</h1><p class="sub in-lead">Yrityksille, jotka omistavat, ylläpitävät tai valmistavat verkkoon kytkettyjä laitteita: mitkä vaatimukset koskevat, mitä laitteita suojataan ja mitä tehdä seuraavaksi.</p></header>
-<nav class="subnav" aria-label="Sivut"><a class="sn" href="johdanto.html" aria-current="page">Johdanto</a><a class="sn" href="teollisuus.html">Vaiheet ja käytännöt</a><a class="sn" href="itsearvio.html">Itsearvio</a><a class="sn" href="lahteet.html">Lähteet</a></nav>
-<section class="in-layers" aria-label="Kokonaiskuva"><div class="in-lay" style="--k:0"><div class="in-lh"><b>Lainsäädäntö</b><span>EU ja Suomi</span></div><div class="in-chips"><a class="in-chip" href="#req-0">Kyberkestävyyssäädös (CRA)</a><a class="in-chip" href="#req-1">NIS2 / kyberturvallisuuslaki</a></div></div><div class="in-lay" style="--k:1"><div class="in-lh"><b>Ohjeet ja kontrollit</b><span>viranomainen ja ala</span></div><div class="in-chips"><a class="in-chip" href="#req-2">KTK: teollisuusautomaation kontrollit</a><a class="in-chip" href="#req-2">SANS: viisi ICS-kontrollia</a></div></div><div class="in-lay in-lay-last" style="--k:2"><div class="in-lh"><b>Vaiheet ja käytännöt</b><span>tämän projektin malli</span></div><div class="in-chips"><a class="in-chip in-chip-go" href="teollisuus.html">Vaiheet ja käytännöt →</a></div></div><div class="in-applies">kohdistuu</div><div class="in-grps" style="--n:3"><div class="in-grp">IoT-laitteet: mittaavat ja välittävät</div><div class="in-grp">OT-järjestelmät: ohjaavat prosesseja</div><div class="in-grp">Yhdessä: mittauksesta ohjaukseen</div></div></section>
+<nav class="subnav" aria-label="Sivut"><a class="sn" href="johdanto.html" aria-current="page">Johdanto</a><a class="sn" href="teollisuus.html">Vaiheet ja itsearvio</a><a class="sn" href="lahteet.html">Lähteet</a></nav>
+<section class="in-layers" aria-label="Kokonaiskuva"><div class="in-lay" style="--k:0"><div class="in-lh"><b>Lainsäädäntö</b><span>EU ja Suomi</span></div><div class="in-chips"><a class="in-chip" href="#req-0">Kyberkestävyyssäädös (CRA)</a><a class="in-chip" href="#req-1">NIS2 / kyberturvallisuuslaki</a></div></div><div class="in-lay" style="--k:1"><div class="in-lh"><b>Ohjeet ja kontrollit</b><span>viranomainen ja ala</span></div><div class="in-chips"><a class="in-chip" href="#req-2">KTK: teollisuusautomaation kontrollit</a><a class="in-chip" href="#req-2">SANS: viisi ICS-kontrollia</a></div></div><div class="in-lay in-lay-last" style="--k:2"><div class="in-lh"><b>Vaiheet ja käytännöt</b><span>tämän projektin malli</span></div><div class="in-chips"><a class="in-chip in-chip-go" href="teollisuus.html">Vaiheet ja itsearvio →</a></div></div></section>
 <section class="in-sec"><h2>Taustavaatimukset</h2><div class="in-grid"><article class="in-card" id="req-0"><h3>Kyberkestävyyssäädös (CRA)</h3><p class="in-when">Olennaiset vaatimukset markkinoille 11.12.2027 alkaen tuleville tuotteille</p><p>Valmistaja vastaa tuotteen tietoturvasta ja haavoittuvuuksien käsittelystä koko elinkaaren ajan: esimerkiksi turvalliset oletusasetukset, tietoturvapäivitykset ja suojaus luvattomalta pääsyltä.</p><ul class="ot-more in-src"><li><a href="https://www.kyberturvallisuuskeskus.fi/fi/uutiset/iot-ja-ot-ymparistojen-tietoturva-alkaa-laitteiden-suojaamisesta" rel="noopener">KTK: IoT- ja OT-laitteiden suojaaminen</a> <span class="ot-ext">↗</span></li><li><a href="https://eur-lex.europa.eu/legal-content/FI/TXT/?uri=CELEX:32024R2847" rel="noopener">Kyberkestävyyssäädös (EUR-Lex)</a> <span class="ot-ext">↗</span></li></ul></article><article class="in-card" id="req-1"><h3>NIS2 ja kyberturvallisuuslaki</h3><p class="in-when">Soveltamisalaan kuuluville organisaatioille</p><p>Velvollisuuksia soveltamisalaan kuuluville: ilmoittautuminen Traficomin NIS2-toimijaluetteloon ja ilmoitus merkittävistä poikkeamista.</p><ul class="ot-more in-src"><li><a href="https://www.kyberturvallisuuskeskus.fi/fi/nis2-ja-kyberturvallisuuslaki" rel="noopener">KTK: NIS2 ja kyberturvallisuuslaki</a> <span class="ot-ext">↗</span></li></ul></article><article class="in-card" id="req-2"><h3>KTK:n ja SANSin kontrollit</h3><p class="in-when">Viranomaisohje, päivitetty 13.10.2026</p><p>Viisi kontrollia, joihin tuotantoympäristöissä kannattaa keskittyä: poikkeamiin varautuminen, puolustettava arkkitehtuuri, näkyvyys, turvallinen etäkäyttö ja riskiperusteinen haavoittuvuuksien hallinta.</p><ul class="ot-more in-src"><li><a href="https://www.kyberturvallisuuskeskus.fi/fi/ohjeet-ja-oppaat/ohjeet-ja-oppaat-organisaatioille-ja-yrityksille/muita-kyberturvallisuusohjeita-organisaatioille/teollisuusautomaation-tarkeimmat-kyberturvallisuuskontrollit" rel="noopener">KTK: teollisuusautomaation kontrollit</a> <span class="ot-ext">↗</span></li><li><a href="https://www.sans.org/white-papers/five-ics-cybersecurity-critical-controls/" rel="noopener">SANS: viisi kriittistä ICS-kontrollia</a> (englanniksi) <span class="ot-ext">↗</span></li></ul></article></div></section>
-<section class="in-sec"><h2>Keskeiset järjestelmäkokonaisuudet</h2><div class="in-grid in-grid3"><article class="in-card in-sys" id="sys-0"><h3>IoT-laitteet: mittaavat ja välittävät</h3><ul><li><b>Lämpötila- ja kosteusanturit</b></li><li><b>Älylukot ja valvontakamerat</b></li><li><b>Etäluettavat sähkömittarit</b></li><li><b>Rakennusten olosuhdeseuranta</b></li><li><b>Verkkoon yhdistetyt kodinkoneet</b></li></ul><ul class="ot-more in-src"><li><a href="https://www.kyberturvallisuuskeskus.fi/fi/uutiset/iot-ja-ot-ymparistojen-tietoturva-alkaa-laitteiden-suojaamisesta" rel="noopener">KTK: IoT- ja OT-laitteiden suojaaminen</a> <span class="ot-ext">↗</span></li></ul></article><article class="in-card in-sys" id="sys-1"><h3>OT-järjestelmät: ohjaavat prosesseja</h3><ul><li><b>Kylmä- ja pakastejärjestelmät</b></li><li><b>Lämmitys, ilmanvaihto ja jäähdytys</b></li><li><b>Tuotantolinjat</b></li><li><b>Vesihuollon pumppaamot</b></li><li><b>Sähköntuotanto ja energiaverkot</b></li></ul><ul class="ot-more in-src"><li><a href="https://www.kyberturvallisuuskeskus.fi/fi/uutiset/iot-ja-ot-ymparistojen-tietoturva-alkaa-laitteiden-suojaamisesta" rel="noopener">KTK: IoT- ja OT-laitteiden suojaaminen</a> <span class="ot-ext">↗</span></li></ul></article><article class="in-card in-sys" id="sys-2"><h3>Yhdessä: mittauksesta ohjaukseen</h3><ul><li><b>IoT-anturi mittaa lämpötilan</b> – ja lähettää sen valvontajärjestelmään</li><li><b>OT-järjestelmä käyttää tietoa</b> – ja käynnistää kompressorin tai säätää jäähdytystehoa</li></ul><ul class="ot-more in-src"><li><a href="https://www.kyberturvallisuuskeskus.fi/fi/uutiset/iot-ja-ot-ymparistojen-tietoturva-alkaa-laitteiden-suojaamisesta" rel="noopener">KTK: IoT- ja OT-laitteiden suojaaminen</a> <span class="ot-ext">↗</span></li></ul></article></div></section>
-<section class="in-sec"><h2>Mikä tekee ympäristöstä erityisen</h2><ol class="in-spec"><li><span class="in-n">1</span><div><p>Laitteen tietoturvaongelma voi muuttua fyysiseksi ongelmaksi: pilaantuneiksi elintarvikkeiksi, vaurioituneiksi laitteiksi tai taloudellisiksi vahingoiksi.</p><ul class="ot-more in-src"><li><a href="https://www.kyberturvallisuuskeskus.fi/fi/uutiset/iot-ja-ot-ymparistojen-tietoturva-alkaa-laitteiden-suojaamisesta" rel="noopener">KTK: IoT- ja OT-laitteiden suojaaminen</a> <span class="ot-ext">↗</span></li></ul></div></li><li><span class="in-n">2</span><div><p>Vakavin vaara on tuotannon odottamaton keskeytys tai prosessin karkaaminen hallinnasta, joten prioriteetit eroavat tavanomaisesta tietotekniikasta. Päivitykset ovat usein mahdollisia vain seisokissa.</p><ul class="ot-more in-src"><li><a href="https://www.kyberturvallisuuskeskus.fi/fi/ohjeet-ja-oppaat/ohjeet-ja-oppaat-organisaatioille-ja-yrityksille/muita-kyberturvallisuusohjeita-organisaatioille/teollisuusautomaation-tarkeimmat-kyberturvallisuuskontrollit" rel="noopener">KTK: teollisuusautomaation kontrollit</a> <span class="ot-ext">↗</span></li></ul></div></li><li><span class="in-n">3</span><div><p>Laitteet voivat näkyä internetiin vahingossa: avoin portti, näkyvä etähallinta, väärät palomuuriasetukset tai helppokäyttöisyys turvallisuuden edellä.</p><ul class="ot-more in-src"><li><a href="https://www.kyberturvallisuuskeskus.fi/fi/uutiset/iot-ja-ot-ymparistojen-tietoturva-alkaa-laitteiden-suojaamisesta" rel="noopener">KTK: IoT- ja OT-laitteiden suojaaminen</a> <span class="ot-ext">↗</span></li></ul></div></li></ol></section>
+<section class="in-sec"><h2>Keskeiset järjestelmäkokonaisuudet</h2><div class="in-grid in-grid3"><article class="in-card in-sys" id="sys-0"><h3>IoT-laitteet: mittaavat ja välittävät</h3><ul><li><b>Lämpötila- ja kosteusanturit</b></li><li><b>Älylukot ja valvontakamerat</b></li><li><b>Etäluettavat sähkömittarit</b></li><li><b>Rakennusten olosuhdeseuranta</b></li><li><b>Verkkoon yhdistetyt kodinkoneet</b></li></ul><ul class="ot-more in-src"><li><a href="https://www.kyberturvallisuuskeskus.fi/fi/uutiset/iot-ja-ot-ymparistojen-tietoturva-alkaa-laitteiden-suojaamisesta" rel="noopener">KTK: IoT- ja OT-laitteiden suojaaminen</a> <span class="ot-ext">↗</span></li></ul></article><article class="in-card in-sys" id="sys-1"><h3>OT-järjestelmät: ohjaavat prosesseja</h3><ul><li><b>Kylmä- ja pakastejärjestelmät</b></li><li><b>Lämmitys, ilmanvaihto ja jäähdytys</b></li><li><b>Tuotantolinjat</b></li><li><b>Vesihuollon pumppaamot</b></li><li><b>Sähköntuotanto ja energiaverkot</b></li></ul><ul class="ot-more in-src"><li><a href="https://www.kyberturvallisuuskeskus.fi/fi/uutiset/iot-ja-ot-ymparistojen-tietoturva-alkaa-laitteiden-suojaamisesta" rel="noopener">KTK: IoT- ja OT-laitteiden suojaaminen</a> <span class="ot-ext">↗</span></li></ul></article></div></section>
+<section class="in-sec"><h2>Mikä tekee ympäristöstä erityisen</h2><ol class="in-spec"><li><span class="in-n">1</span><div><p>Laitteet toimivat yhdessä: IoT-anturi mittaa esimerkiksi lämpötilan, ja OT-järjestelmä käyttää tietoa käynnistääkseen kompressorin tai säätääkseen jäähdytystehoa.</p><ul class="ot-more in-src"><li><a href="https://www.kyberturvallisuuskeskus.fi/fi/uutiset/iot-ja-ot-ymparistojen-tietoturva-alkaa-laitteiden-suojaamisesta" rel="noopener">KTK: IoT- ja OT-laitteiden suojaaminen</a> <span class="ot-ext">↗</span></li></ul></div></li><li><span class="in-n">2</span><div><p>Laitteen tietoturvaongelma voi muuttua fyysiseksi ongelmaksi: pilaantuneiksi elintarvikkeiksi, vaurioituneiksi laitteiksi tai taloudellisiksi vahingoiksi.</p><ul class="ot-more in-src"><li><a href="https://www.kyberturvallisuuskeskus.fi/fi/uutiset/iot-ja-ot-ymparistojen-tietoturva-alkaa-laitteiden-suojaamisesta" rel="noopener">KTK: IoT- ja OT-laitteiden suojaaminen</a> <span class="ot-ext">↗</span></li></ul></div></li><li><span class="in-n">3</span><div><p>Vakavin vaara on tuotannon odottamaton keskeytys tai prosessin karkaaminen hallinnasta, joten prioriteetit eroavat tavanomaisesta tietotekniikasta. Päivitykset ovat usein mahdollisia vain seisokissa.</p><ul class="ot-more in-src"><li><a href="https://www.kyberturvallisuuskeskus.fi/fi/ohjeet-ja-oppaat/ohjeet-ja-oppaat-organisaatioille-ja-yrityksille/muita-kyberturvallisuusohjeita-organisaatioille/teollisuusautomaation-tarkeimmat-kyberturvallisuuskontrollit" rel="noopener">KTK: teollisuusautomaation kontrollit</a> <span class="ot-ext">↗</span></li></ul></div></li><li><span class="in-n">4</span><div><p>Laitteet voivat näkyä internetiin vahingossa: avoin portti, näkyvä etähallinta, väärät palomuuriasetukset tai helppokäyttöisyys turvallisuuden edellä.</p><ul class="ot-more in-src"><li><a href="https://www.kyberturvallisuuskeskus.fi/fi/uutiset/iot-ja-ot-ymparistojen-tietoturva-alkaa-laitteiden-suojaamisesta" rel="noopener">KTK: IoT- ja OT-laitteiden suojaaminen</a> <span class="ot-ext">↗</span></li></ul></div></li></ol></section>
 <footer><div class="cr" style="margin-top:4px">© 2026 Jouni Ihanus. Tekstit, kartat, piirrokset ja koosteet: CC BY 4.0. Lähdeaineistot, lainaukset ja kuvakkeet niiden omien ehtojen mukaan. <a href="/license/#fi">Lisenssi ja viittausohje</a></div></footer>
 </div>
 <script>document.getElementById("theme").addEventListener("click", function () { var h = document.documentElement, t = h.getAttribute("data-theme") === "dark" ? "light" : "dark"; h.setAttribute("data-theme", t); try { localStorage.setItem("theme", t); } catch (e) {} });(function () {
