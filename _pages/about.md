@@ -50,9 +50,9 @@ sections:
       - title: "Anatomy of situation awareness"
         url: "/situation-awareness/"
       - title: "Maritime OT security, phase by phase"
-        url: "/maritime-ot/"
+        url: "/maritime-ot/introduction.html"
       - title: "Industrial OT and IoT security, phase by phase"
-        url: "/industrial-ot/"
+        url: "/industrial-ot/introduction.html"
 interests_label: "Current interests"
 interests:
   - "How AI can support the analysis of security data so that it becomes useful for decision-making."
