@@ -298,12 +298,16 @@ html[data-theme="dark"] .ih-show__pic .ih-show__light { display: none; }
 .ih-show__me .ih-sa { width: 40%; margin: 0; }
 .ih-show__me .ih-sa .ih-sa__w { display: none; }
 .ih-show__me .ih-sa .ih-sa__p { display: block; }
-.ih-show__me .ih-sa__p .ih-sa__lbl { font-size: 14px; }
+/* tekstin alla taustan värinen reuna, jotta viivat eivät kulje kirjainten läpi */
+.ih-show__me .ih-sa__p .ih-sa__lbl { font-size: 14px; paint-order: stroke; stroke: var(--ih-bg); stroke-width: 8px; stroke-linejoin: round; }
+.ih-show.is-paused .ih-sa * { animation-play-state: paused; }
 .ih-show__item:hover .ih-show__title { text-decoration: underline; }
 .ih-show__play::before { content: ""; position: absolute; left: 8px; top: 11px; width: 3px; height: 10px; border: solid var(--ih-muted); border-width: 0 3px; box-sizing: content-box; }
 .ih-show__play.is-stopped::before { width: 0; height: 0; left: 9px; top: 10px; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent var(--ih-muted); }
 @media (prefers-reduced-motion: reduce) { .ih-show__item, .ih-show__item .ih-show__step, .ih-show__item.is-on .ih-show__step { transition: none; } }
-@media (max-width: 400px) { .ih-show__nav .ih-show__dot { width: 22px; } .ih-show__me .ih-sa__p .ih-sa__lbl { font-size: 20px; } }
+/* otsikolle aina kahden rivin tila, jottei sivu hypähdä kuvan vaihtuessa */
+@media (max-width: 480px) { .ih-show__title { align-items: flex-start; min-height: 2.8em; } .ih-show__me .ih-sa__p .ih-sa__lbl { font-size: 18px; } }
+@media (max-width: 340px) { .ih-show__nav .ih-show__dot { width: 24px; } }
 .ih-sa { width: 100%; margin-top: 44px; }
 .ih-sa svg { display: block; width: 100%; height: auto; }
 .ih-sa .ih-sa__p { display: none; }

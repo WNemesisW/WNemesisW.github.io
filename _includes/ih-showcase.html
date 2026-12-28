@@ -1,7 +1,7 @@
 {% comment %} Vaihtuvat projektikuvat etusivulla valokuvan tilalla (Jouni 28.12.2026). Sisältö: about.md, sections → links, joilla on "shot".
   Kuvat: images/projects/<shot>-dark.jpg ja -light.jpg. Ensimmäisenä oma kuva ja tilannetietoisuuskuva, joka vie CV-sivulle.
   Ilman JavaScriptiä näkyy vain ensimmäinen. {% endcomment %}
-<section class="ih-show" aria-label="Projects">
+<section class="ih-show" aria-roledescription="carousel" aria-label="Profile and projects">
   <div class="ih-show__stage">
     <a class="ih-show__item is-on" href="{{ '/cv/' | relative_url }}">
       <div class="ih-show__pic ih-show__me" aria-hidden="true">
@@ -22,13 +22,13 @@
 <script>
 (function () {
   var root = document.querySelector(".ih-show"), nav = root.querySelector(".ih-show__nav"), next = root.querySelector(".ih-show__next");
-  var items = [].slice.call(root.querySelectorAll(".ih-show__item")), at = 0, timer = null, held = false;
+  var items = [].slice.call(root.querySelectorAll(".ih-show__item")), at = 0, timer = null, hover = false, focus = false, away = false;
   if (items.length < 2) return;
   var stopped = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var dots = items.map(function (a, i) {
     var b = document.createElement("button");
     b.type = "button"; b.className = "ih-show__dot";
-    b.setAttribute("aria-label", a.querySelector(".ih-show__title").textContent.trim());
+    b.setAttribute("aria-label", "Show " + (i + 1) + " of " + items.length + ": " + a.querySelector(".ih-show__title").textContent.trim());
     b.addEventListener("click", function () { show(i); });
     nav.insertBefore(b, next); return b;
   });
@@ -40,6 +40,7 @@
   function label() {
     play.setAttribute("aria-label", stopped ? "Play slideshow" : "Pause slideshow");
     play.classList.toggle("is-stopped", stopped);
+    root.classList.toggle("is-paused", stopped);
   }
   function show(i) {
     at = (i + items.length) % items.length;
@@ -51,11 +52,12 @@
   }
   function plan() {
     clearTimeout(timer);
-    if (!stopped && !held && !document.hidden) timer = setTimeout(function () { show(at + 1); }, items[at].querySelector(".ih-show__step") ? 8000 : 5000);
+    if (!stopped && !hover && !focus && !away && !document.hidden) timer = setTimeout(function () { show(at + 1); }, items[at].querySelector(".ih-show__step") ? 8000 : 5000);
   }
-  function hold(v) { return function () { held = v; plan(); }; }
-  root.addEventListener("mouseenter", hold(true)); root.addEventListener("mouseleave", hold(false));
-  root.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) hold(true)(); }); root.addEventListener("focusout", hold(false));
+  root.addEventListener("mouseenter", function () { hover = true; plan(); }); root.addEventListener("mouseleave", function () { hover = false; plan(); });
+  root.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) { focus = true; plan(); } }); root.addEventListener("focusout", function () { focus = false; plan(); });
+  /* ei vaihtoa, kun kuvat on vieritetty pois näkyvistä */
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { var v = !e[e.length - 1].isIntersecting; if (v !== away) { away = v; plan(); } }).observe(root);
   document.addEventListener("visibilitychange", plan);
   label(); show(0);
 })();
