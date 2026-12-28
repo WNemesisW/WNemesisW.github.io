@@ -10,7 +10,7 @@ redirect_from:
 
 # Home page content (rendered by _layouts/home.html)
 eyebrow: "PhD candidate · University of Jyväskylä"
-intro: "I am a PhD candidate in cyber security at the University of Jyväskylä. My research concerns cyber situation awareness: how security teams perceive, comprehend and anticipate what is happening in the systems they defend, and how deception technologies can serve as dependable sources of that understanding. The questions grew out of practical work in networks and cyber defence, and one of them still runs through most of what I do: why is it so difficult to turn the data we already have into genuine understanding?"
+intro: "I am a PhD candidate in cyber security at the University of Jyväskylä. My research concerns cyber situation awareness: how security teams perceive, comprehend and anticipate what is happening in the systems they defend, and how deception technologies can support that understanding."
 buttons:
   - title: "Publications"
     url: "/publications/"

@@ -250,12 +250,12 @@ a:hover { color: var(--global-link-color-hover); }
 .ih-badge--accepted { background: var(--ih-accepted-bg); color: var(--ih-accepted-fg); }
 
 /* ---------- Home ---------- */
-.ih-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; padding-top: 88px; padding-bottom: 80px; }
-/* Text takes the spare width side by side; once the portrait wraps to its own row it fills it and centres. */
-.ih-hero__text { flex: 999 1 560px; min-width: 0; }
-.ih-hero__title { margin: 0 0 24px; font-size: clamp(40px, 5.2vw, 64px); line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance; }
-.ih-hero__lead { margin: 0 0 36px; max-width: 62ch; font-size: 19px; line-height: 1.65; color: var(--ih-muted); text-wrap: pretty; }
-.ih-hero__figure { flex: 1 1 380px; display: flex; justify-content: center; }
+.ih-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-top: 72px; padding-bottom: 64px; }
+/* Tiivis teksti vasemmalla, projektikuville suurin osa leveydestä (Jouni 28.12.2026). */
+.ih-hero__text { flex: 1 1 340px; min-width: 0; }
+.ih-hero__title { margin: 0 0 18px; font-size: 40px; line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
+.ih-hero__lead { margin: 0 0 28px; max-width: 62ch; font-size: 17px; line-height: 1.6; color: var(--ih-muted); text-wrap: pretty; }
+.ih-hero__figure { flex: 1.8 1 560px; min-width: 0; }
 /* Muotokuva ja tilannekuvan tasot (Jouni 29.11.2026: hahmotelma D ja B:n visualisointi; ei kiertoratoja eikä
    henkilöä keskipisteenä). Värit --ih-orbit-a/b/c/d ovat visualisoinnin korostusvärit: havainto, ymmärrys, projektio
    ja päätös (vihreä = ratkaisu, sivuston värisääntö). */
@@ -265,9 +265,8 @@ a:hover { color: var(--global-link-color-hover); }
 .ih-portrait__frame { position: absolute; left: 14px; top: 14px; right: -14px; bottom: -14px; border-radius: 18px; border: 1.5px solid var(--ih-orbit-b); }
 .ih-portrait__panel { position: relative; overflow: hidden; border-radius: 18px; border: 1px solid var(--ih-line); box-shadow: 0 2px 12px rgba(15, 23, 41, 0.10); }
 .ih-portrait__img { display: block; width: 100%; height: 256px; object-fit: cover; object-position: 50% 40%; }
-.ih-portrait--levels { width: 400px; }
 /* Vaihtuvat projektikuvat (Jouni 28.12.2026), sisältö _includes/ih-showcase.html */
-.ih-show { width: 100%; margin-top: 44px; }
+.ih-show { width: 100%; }
 .ih-show__stage { display: grid; }
 .ih-show__item { grid-area: 1 / 1; display: block; min-width: 0; opacity: 0; visibility: hidden; text-decoration: none; transition: opacity 0.6s ease, visibility 0.6s; }
 .ih-show__item[hidden] { display: none; }
@@ -278,7 +277,7 @@ a:hover { color: var(--global-link-color-hover); }
 html[data-theme="dark"] .ih-show__pic .ih-show__dark { display: block; }
 html[data-theme="dark"] .ih-show__pic .ih-show__light { display: none; }
 .ih-show__item:hover .ih-show__pic { border-color: var(--ih-accent); }
-.ih-show__title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; font-weight: 600; font-size: 15px; line-height: 1.4; color: var(--ih-accent); }
+.ih-show__title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; font-weight: 600; font-size: 18px; line-height: 1.4; color: var(--ih-accent); }
 .ih-show__item:focus-visible { outline: 3px solid var(--ih-accent); outline-offset: 4px; border-radius: 18px; }
 .ih-show__nav { display: flex; align-items: center; margin: 4px 0 0 -8px; }
 .ih-show__nav[hidden] { display: none; }
@@ -556,12 +555,11 @@ html[data-theme="dark"] .ih-show__pic .ih-show__light { display: none; }
   body { font-size: 16px; }
   .ih-container, #main { padding-left: 20px; padding-right: 20px; }
   .ih-hero { gap: 28px; padding-top: 40px; padding-bottom: 48px; }
-  .ih-hero__figure { order: -1; flex-basis: 100%; }
+  .ih-hero__text, .ih-hero__figure { flex-basis: 100%; }
   .ih-portrait__fig { width: 190px; }
   .ih-portrait__img { height: 221px; }
   .ih-portrait__frame { left: 12px; top: 12px; right: -12px; bottom: -12px; }
   .ih-portrait__grid { width: 98px; height: 98px; right: -26px; }
-  .ih-portrait--levels { width: 100%; max-width: 300px; }
   .ih-sa { margin-top: 36px; }
   .ih-sa .ih-sa__w { display: none; }
   .ih-sa .ih-sa__p { display: block; }

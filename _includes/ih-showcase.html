@@ -1,10 +1,10 @@
-{% comment %} Vaihtuvat projektikuvat etusivulla (Jouni 28.12.2026). Sisältö: about.md, sections → links, joilla on "shot".
+{% comment %} Vaihtuvat projektikuvat etusivulla valokuvan tilalla (Jouni 28.12.2026). Sisältö: about.md, sections → links, joilla on "shot".
   Kuvat: images/projects/<shot>-dark.jpg ja -light.jpg. Ilman JavaScriptiä näkyy ensimmäinen projekti. {% endcomment %}
 <section class="ih-show" aria-label="Projects">
   <div class="ih-show__stage">
     {% assign n = 0 %}{% for s in page.sections %}{% for l in s.links %}{% if l.shot %}
     <a class="ih-show__item{% if n == 0 %} is-on{% endif %}" href="{{ l.url | relative_url }}"{% if n > 0 %} hidden{% endif %}>
-      <span class="ih-show__pic"><img class="ih-show__dark" src="{{ l.shot | prepend: '/images/projects/' | append: '-dark.jpg' | relative_url }}" alt="" width="1000" height="626" loading="lazy"><img class="ih-show__light" src="{{ l.shot | prepend: '/images/projects/' | append: '-light.jpg' | relative_url }}" alt="" width="1000" height="626" loading="lazy"></span>
+      <span class="ih-show__pic"><img class="ih-show__dark" src="{{ l.shot | prepend: '/images/projects/' | append: '-dark.jpg' | relative_url }}" alt="" width="1300" height="814" loading="lazy"><img class="ih-show__light" src="{{ l.shot | prepend: '/images/projects/' | append: '-light.jpg' | relative_url }}" alt="" width="1300" height="814" loading="lazy"></span>
       <span class="ih-show__title">{{ l.title }}{% include ih-arrow.html %}</span>
     </a>
     {% assign n = n | plus: 1 %}{% endif %}{% endfor %}{% endfor %}
