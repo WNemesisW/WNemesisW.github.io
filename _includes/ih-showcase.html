@@ -1,19 +1,27 @@
 {% comment %} Vaihtuvat projektikuvat etusivulla valokuvan tilalla (Jouni 28.12.2026). Sisältö: about.md, sections → links, joilla on "shot".
-  Kuvat: images/projects/<shot>-dark.jpg ja -light.jpg. Ilman JavaScriptiä näkyy ensimmäinen projekti. {% endcomment %}
+  Kuvat: images/projects/<shot>-dark.jpg ja -light.jpg. Ensimmäisenä oma kuva ja tilannetietoisuuskuva, joka vie CV-sivulle.
+  Ilman JavaScriptiä näkyy vain ensimmäinen. {% endcomment %}
 <section class="ih-show" aria-label="Projects">
   <div class="ih-show__stage">
-    {% assign n = 0 %}{% for s in page.sections %}{% for l in s.links %}{% if l.shot %}
-    <a class="ih-show__item{% if n == 0 %} is-on{% endif %}" href="{{ l.url | relative_url }}"{% if n > 0 %} hidden{% endif %}>
-      <span class="ih-show__pic"><img class="ih-show__dark" src="{{ l.shot | prepend: '/images/projects/' | append: '-dark.jpg' | relative_url }}" alt="" width="1300" height="814" loading="lazy"><img class="ih-show__light" src="{{ l.shot | prepend: '/images/projects/' | append: '-light.jpg' | relative_url }}" alt="" width="1300" height="814" loading="lazy"></span>
-      <span class="ih-show__title">{{ l.title }}{% include ih-arrow.html %}</span>
+    <a class="ih-show__item is-on" href="{{ '/cv/' | relative_url }}">
+      <div class="ih-show__pic ih-show__me" aria-hidden="true">
+        <div class="ih-portrait__fig"><div class="ih-portrait__grid"></div><div class="ih-portrait__frame"></div><div class="ih-portrait__panel"><img class="ih-portrait__img" src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="" width="600" height="600"></div></div>
+        {% include ih-sa-levels.html %}
+      </div>
+      <span class="ih-show__title">{{ site.author.name }}</span>
     </a>
-    {% assign n = n | plus: 1 %}{% endif %}{% endfor %}{% endfor %}
+    {% for s in page.sections %}{% for l in s.links %}{% if l.shot %}
+    <a class="ih-show__item" href="{{ l.url | relative_url }}" hidden>
+      <span class="ih-show__pic"><img class="ih-show__dark" src="{{ l.shot | prepend: '/images/projects/' | append: '-dark.jpg' | relative_url }}" alt="" width="1300" height="814" loading="lazy"><img class="ih-show__light" src="{{ l.shot | prepend: '/images/projects/' | append: '-light.jpg' | relative_url }}" alt="" width="1300" height="814" loading="lazy"></span>
+      <span class="ih-show__title">{{ l.title }}</span>
+    </a>
+    {% endif %}{% endfor %}{% endfor %}
   </div>
-  <div class="ih-show__nav" hidden></div>
+  <div class="ih-show__nav" hidden><button type="button" class="ih-show__next" aria-label="Next">{% include ih-arrow.html %}</button></div>
 </section>
 <script>
 (function () {
-  var root = document.querySelector(".ih-show"), nav = root.querySelector(".ih-show__nav");
+  var root = document.querySelector(".ih-show"), nav = root.querySelector(".ih-show__nav"), next = root.querySelector(".ih-show__next");
   var items = [].slice.call(root.querySelectorAll(".ih-show__item")), at = 0, timer = null, held = false;
   if (items.length < 2) return;
   var stopped = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -22,12 +30,13 @@
     b.type = "button"; b.className = "ih-show__dot";
     b.setAttribute("aria-label", a.querySelector(".ih-show__title").textContent.trim());
     b.addEventListener("click", function () { show(i); });
-    nav.appendChild(b); return b;
+    nav.insertBefore(b, next); return b;
   });
   var play = document.createElement("button");
   play.type = "button"; play.className = "ih-show__play";
   play.addEventListener("click", function () { stopped = !stopped; label(); plan(); });
-  nav.appendChild(play); nav.hidden = false;
+  nav.insertBefore(play, next); nav.hidden = false;
+  next.addEventListener("click", function () { show(at + 1); });
   function label() {
     play.setAttribute("aria-label", stopped ? "Play slideshow" : "Pause slideshow");
     play.classList.toggle("is-stopped", stopped);
