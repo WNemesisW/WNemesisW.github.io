@@ -1,0 +1,53 @@
+{% comment %} Vaihtuvat projektikuvat etusivulla (Jouni 28.12.2026). Sisältö: about.md, sections → links, joilla on "shot".
+  Kuvat: images/projects/<shot>-dark.jpg ja -light.jpg. Ilman JavaScriptiä näkyy ensimmäinen projekti. {% endcomment %}
+<section class="ih-show" aria-label="Projects">
+  <div class="ih-show__stage">
+    {% assign n = 0 %}{% for s in page.sections %}{% for l in s.links %}{% if l.shot %}
+    <a class="ih-show__item{% if n == 0 %} is-on{% endif %}" href="{{ l.url | relative_url }}"{% if n > 0 %} hidden{% endif %}>
+      <span class="ih-show__pic"><img class="ih-show__dark" src="{{ l.shot | prepend: '/images/projects/' | append: '-dark.jpg' | relative_url }}" alt="" width="1000" height="626" loading="lazy"><img class="ih-show__light" src="{{ l.shot | prepend: '/images/projects/' | append: '-light.jpg' | relative_url }}" alt="" width="1000" height="626" loading="lazy"></span>
+      <span class="ih-show__title">{{ l.title }}{% include ih-arrow.html %}</span>
+    </a>
+    {% assign n = n | plus: 1 %}{% endif %}{% endfor %}{% endfor %}
+  </div>
+  <div class="ih-show__nav" hidden></div>
+</section>
+<script>
+(function () {
+  var root = document.querySelector(".ih-show"), nav = root.querySelector(".ih-show__nav");
+  var items = [].slice.call(root.querySelectorAll(".ih-show__item")), at = 0, timer = null, held = false;
+  if (items.length < 2) return;
+  var stopped = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var dots = items.map(function (a, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "ih-show__dot";
+    b.setAttribute("aria-label", a.querySelector(".ih-show__title").textContent.trim());
+    b.addEventListener("click", function () { show(i); });
+    nav.appendChild(b); return b;
+  });
+  var play = document.createElement("button");
+  play.type = "button"; play.className = "ih-show__play";
+  play.addEventListener("click", function () { stopped = !stopped; label(); plan(); });
+  nav.appendChild(play); nav.hidden = false;
+  function label() {
+    play.setAttribute("aria-label", stopped ? "Play slideshow" : "Pause slideshow");
+    play.classList.toggle("is-stopped", stopped);
+  }
+  function show(i) {
+    at = (i + items.length) % items.length;
+    items[at].hidden = false; items[at].offsetWidth;
+    items.forEach(function (a, k) { a.classList.toggle("is-on", k === at); });
+    dots.forEach(function (d, k) { if (k === at) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+    items[(at + 1) % items.length].hidden = false; /* seuraava kuva latautuu valmiiksi */
+    plan();
+  }
+  function plan() {
+    clearTimeout(timer);
+    if (!stopped && !held && !document.hidden) timer = setTimeout(function () { show(at + 1); }, 5000);
+  }
+  function hold(v) { return function () { held = v; plan(); }; }
+  root.addEventListener("mouseenter", hold(true)); root.addEventListener("mouseleave", hold(false));
+  root.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) hold(true)(); }); root.addEventListener("focusout", hold(false));
+  document.addEventListener("visibilitychange", plan);
+  label(); show(0);
+})();
+</script>

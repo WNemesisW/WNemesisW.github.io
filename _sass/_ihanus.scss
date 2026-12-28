@@ -266,6 +266,30 @@ a:hover { color: var(--global-link-color-hover); }
 .ih-portrait__panel { position: relative; overflow: hidden; border-radius: 18px; border: 1px solid var(--ih-line); box-shadow: 0 2px 12px rgba(15, 23, 41, 0.10); }
 .ih-portrait__img { display: block; width: 100%; height: 256px; object-fit: cover; object-position: 50% 40%; }
 .ih-portrait--levels { width: 400px; }
+/* Vaihtuvat projektikuvat (Jouni 28.12.2026), sisältö _includes/ih-showcase.html */
+.ih-show { width: 100%; margin-top: 44px; }
+.ih-show__stage { display: grid; }
+.ih-show__item { grid-area: 1 / 1; display: block; min-width: 0; opacity: 0; visibility: hidden; text-decoration: none; transition: opacity 0.6s ease, visibility 0.6s; }
+.ih-show__item[hidden] { display: none; }
+.ih-show__item.is-on { opacity: 1; visibility: visible; }
+.ih-show__pic { display: block; overflow: hidden; border: 1px solid var(--ih-line); border-radius: 18px; background: var(--ih-bg); }
+.ih-show__pic img { display: block; width: 100%; height: auto; }
+.ih-show__pic .ih-show__dark { display: none; }
+html[data-theme="dark"] .ih-show__pic .ih-show__dark { display: block; }
+html[data-theme="dark"] .ih-show__pic .ih-show__light { display: none; }
+.ih-show__item:hover .ih-show__pic { border-color: var(--ih-accent); }
+.ih-show__title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; font-weight: 600; font-size: 15px; line-height: 1.4; color: var(--ih-accent); }
+.ih-show__item:focus-visible { outline: 3px solid var(--ih-accent); outline-offset: 4px; border-radius: 18px; }
+.ih-show__nav { display: flex; align-items: center; margin: 4px 0 0 -8px; }
+.ih-show__nav[hidden] { display: none; }
+.ih-show__nav button { position: relative; width: 26px; height: 32px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.ih-show__nav button:focus-visible { outline: 2px solid var(--ih-accent); border-radius: 8px; }
+.ih-show__dot::before { content: ""; position: absolute; left: 9px; top: 12px; width: 8px; height: 8px; border-radius: 50%; background: var(--ih-muted); opacity: 0.6; }
+.ih-show__dot[aria-current]::before { background: var(--ih-accent); opacity: 1; }
+.ih-show__play { margin-left: auto !important; }
+.ih-show__play::before { content: ""; position: absolute; left: 8px; top: 11px; width: 3px; height: 10px; border: solid var(--ih-muted); border-width: 0 3px; box-sizing: content-box; }
+.ih-show__play.is-stopped::before { width: 0; height: 0; left: 9px; top: 10px; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent var(--ih-muted); }
+@media (prefers-reduced-motion: reduce) { .ih-show__item { transition: none; } }
 .ih-sa { width: 100%; margin-top: 44px; }
 .ih-sa svg { display: block; width: 100%; height: auto; }
 .ih-sa .ih-sa__p { display: none; }
