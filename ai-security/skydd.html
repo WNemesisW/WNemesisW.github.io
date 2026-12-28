@@ -8,7 +8,7 @@ permalink: /ai-security/skydd.html
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vad gör jag härnäst? – ihanus.eu</title>
+<title>Vad gör jag härnäst? – AI-verktyg och hur de skyddas – ihanus.eu</title>
 <meta name="description" content="Markera de rutiner som är på plats så ser du nästa steg.">
 <link rel="canonical" href="https://www.ihanus.eu/ai-security/skydd.html">
 <link rel="alternate" hreflang="fi" href="https://www.ihanus.eu/ai-security/suojaus.html">
@@ -16,7 +16,7 @@ permalink: /ai-security/skydd.html
 <link rel="alternate" hreflang="en" href="https://www.ihanus.eu/ai-security/protection.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jouni Ihanus">
-<meta property="og:title" content="Vad gör jag härnäst? – ihanus.eu">
+<meta property="og:title" content="Vad gör jag härnäst? – AI-verktyg och hur de skyddas – ihanus.eu">
 <meta property="og:description" content="Markera de rutiner som är på plats så ser du nästa steg.">
 <meta property="og:url" content="https://www.ihanus.eu/ai-security/skydd.html">
 <meta property="og:locale" content="sv_FI">
@@ -25,7 +25,7 @@ permalink: /ai-security/skydd.html
 <meta property="og:image" content="https://www.ihanus.eu/ai-security/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sex vägar där ett AI-verktyg kan vändas mot sin användare, och punkterna där de kan brytas">
+<meta property="og:image:alt" content="Fyra nivåer av AI: svarar, läser dina data, agerar med ditt tillstånd och agerar själv">
 <meta name="twitter:card" content="summary_large_image">
 <script>(function () { var t; try { t = localStorage.getItem("theme"); } catch (e) {} if (t !== "dark" && t !== "light") { t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; } document.documentElement.setAttribute("data-theme", t); })();</script>
 <style>
@@ -608,7 +608,7 @@ for (var k = 0; k < g.length; k++) {
   g[k].addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(this.getAttribute("data-i")); } }); }
 document.addEventListener("keydown", function (ev) { var m = document.getElementById("i-m");
   if (ev.key === "Escape" && m && !m.checked && !de.classList.contains("fs")) { pick("m"); } });
-var D = {"key": "ai", "t": {"done": "✓ På plats", "ready": "→ Nästa steg", "wait": "Väntar på: ", "all": "Alla rutiner är markerade som på plats. Gör om bedömningen regelbundet.", "mark": "Markera som klar", "unmark": "✓ På plats · ta bort markeringen", "tick": "Markera som klar"}, "cards": [{"id": "ok", "no": "1.1", "p": "1", "t": "Godkända verktyg", "req": []}, {"id": "tieto", "no": "1.2", "p": "1", "t": "Vad som får matas in", "req": ["ok"]}, {"id": "vast", "no": "1.3", "p": "1", "t": "Ansvar och kunnande", "req": ["ok"]}, {"id": "risk", "no": "2.1", "p": "2", "t": "Användningsfall och risker", "req": ["vast"]}, {"id": "sop", "no": "2.2", "p": "2", "t": "Leverantör och avtal", "req": ["risk"]}, {"id": "oik", "no": "3.1", "p": "3", "t": "Minsta behörighet", "req": ["risk"]}, {"id": "ident", "no": "3.2", "p": "3", "t": "Egen identitet för agenten", "req": ["risk"]}, {"id": "osat", "no": "3.3", "p": "3", "t": "Tillåtna tillägg", "req": ["sop"]}, {"id": "vieras", "no": "4.1", "p": "4", "t": "Håll främmande innehåll åtskilt", "req": ["oik"]}, {"id": "hyv", "no": "4.2", "p": "4", "t": "Mänskligt godkännande", "req": ["oik"]}, {"id": "test", "no": "4.3", "p": "4", "t": "Testning före användning", "req": ["vieras", "hyv"]}, {"id": "loki", "no": "5.1", "p": "5", "t": "Loggar och övervakning", "req": ["ident"]}, {"id": "stop", "no": "5.2", "p": "5", "t": "Stopp och återställning", "req": ["loki"]}]}, K = "ihanus-ot-as-" + D.key, done = {}, by = {};
+var D = {"key": "ai", "t": {"done": "✓ På plats", "ready": "→ Nästa steg", "wait": "Väntar på: ", "all": "Alla rutiner är markerade som på plats. Gör om bedömningen regelbundet.", "mark": "Markera som klar", "unmark": "✓ På plats · ta bort markeringen", "tick": "Markera som klar", "sure": "Vill du rensa alla markeringar?"}, "cards": [{"id": "ok", "no": "1.1", "p": "1", "t": "Godkända verktyg", "req": []}, {"id": "tieto", "no": "1.2", "p": "1", "t": "Vad som får matas in", "req": ["ok"]}, {"id": "vast", "no": "1.3", "p": "1", "t": "Ansvar och kunnande", "req": ["ok"]}, {"id": "risk", "no": "2.1", "p": "2", "t": "Användningsfall och risker", "req": ["vast"]}, {"id": "sop", "no": "2.2", "p": "2", "t": "Leverantör och avtal", "req": ["risk"]}, {"id": "oik", "no": "3.1", "p": "3", "t": "Minsta behörighet", "req": ["risk"]}, {"id": "ident", "no": "3.2", "p": "3", "t": "Egen identitet för agenten", "req": ["risk"]}, {"id": "osat", "no": "3.3", "p": "3", "t": "Tillåtna tillägg", "req": ["sop"]}, {"id": "vieras", "no": "4.1", "p": "4", "t": "Håll främmande innehåll åtskilt", "req": ["oik"]}, {"id": "hyv", "no": "4.2", "p": "4", "t": "Mänskligt godkännande", "req": ["oik"]}, {"id": "test", "no": "4.3", "p": "4", "t": "Testning före användning", "req": ["vieras", "hyv"]}, {"id": "loki", "no": "5.1", "p": "5", "t": "Loggar och övervakning", "req": ["ident"]}, {"id": "stop", "no": "5.2", "p": "5", "t": "Stopp och återställning", "req": ["loki"]}]}, K = "ihanus-ot-as-" + D.key, done = {}, by = {};
 try { (JSON.parse(localStorage.getItem(K)) || []).forEach(function (i) { done[i] = 1; }); } catch (e) {}
 D.cards.forEach(function (c) { by[c.id] = c; });
 var map = document.querySelector(".ot-map"), svg = map.querySelector(".as-arr"), NS = "http://www.w3.org/2000/svg";
@@ -667,7 +667,7 @@ document.addEventListener("click", function (ev) {
   else if (go) { pick("c-" + go.getAttribute("data-go")); var el = map.querySelector('[data-c="' + go.getAttribute("data-go") + '"]');
     el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "center" }); el.focus({ preventScroll: true }); }
   else if (ev.target.closest(".ai-back")) { var q = document.querySelector('input[name="i"]:checked').id.slice(2), t = map.querySelector('[data-i="' + q + '"]'); pick("m"); if (t) { t.focus({ preventScroll: true }); } }
-  else if (ev.target.closest(".as-reset")) { done = {}; save(); render(); }
+  else if (ev.target.closest(".as-reset")) { if (!Object.keys(done).length || confirm(D.t.sure)) { done = {}; save(); render(); } }
   else if (ev.target.closest(".zm")) { setTimeout(draw, 60); } });
 var raf = 0; function later() { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
 window.addEventListener("resize", later);
