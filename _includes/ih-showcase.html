@@ -12,7 +12,7 @@
     </a>
     {% for s in page.sections %}{% for l in s.links %}{% if l.shot %}
     <a class="ih-show__item" href="{{ l.url | relative_url }}" hidden>
-      <span class="ih-show__pic"><img class="ih-show__dark" src="{{ l.shot | prepend: '/images/projects/' | append: '-dark.jpg' | relative_url }}" alt="" width="1300" height="814" loading="lazy"><img class="ih-show__light" src="{{ l.shot | prepend: '/images/projects/' | append: '-light.jpg' | relative_url }}" alt="" width="1300" height="814" loading="lazy"></span>
+      <span class="ih-show__pic"><img class="ih-show__dark" src="{{ l.shot | prepend: '/images/projects/' | append: '-dark.jpg' | relative_url }}" alt="" width="1300" height="814" loading="lazy"><img class="ih-show__light" src="{{ l.shot | prepend: '/images/projects/' | append: '-light.jpg' | relative_url }}" alt="" width="1300" height="814" loading="lazy">{% if l.shot == "chains" %}<img class="ih-show__step ih-show__step1" src="{{ '/images/projects/chains-1.jpg' | relative_url }}" alt="" width="1300" height="814" loading="lazy"><img class="ih-show__step ih-show__step2" src="{{ '/images/projects/chains-2.jpg' | relative_url }}" alt="" width="1300" height="814" loading="lazy"><img class="ih-show__step ih-show__step3" src="{{ '/images/projects/chains-3.jpg' | relative_url }}" alt="" width="1300" height="814" loading="lazy">{% endif %}</span>
       <span class="ih-show__title">{{ l.title }}</span>
     </a>
     {% endif %}{% endfor %}{% endfor %}
@@ -51,7 +51,7 @@
   }
   function plan() {
     clearTimeout(timer);
-    if (!stopped && !held && !document.hidden) timer = setTimeout(function () { show(at + 1); }, 5000);
+    if (!stopped && !held && !document.hidden) timer = setTimeout(function () { show(at + 1); }, items[at].querySelector(".ih-show__step") ? 8000 : 5000);
   }
   function hold(v) { return function () { held = v; plan(); }; }
   root.addEventListener("mouseenter", hold(true)); root.addEventListener("mouseleave", hold(false));

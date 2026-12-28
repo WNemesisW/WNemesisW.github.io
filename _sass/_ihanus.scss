@@ -271,11 +271,17 @@ a:hover { color: var(--global-link-color-hover); }
 .ih-show__item { grid-area: 1 / 1; display: block; min-width: 0; opacity: 0; visibility: hidden; text-decoration: none; transition: opacity 0.6s ease, visibility 0.6s; }
 .ih-show__item[hidden] { display: none; }
 .ih-show__item.is-on { opacity: 1; visibility: visible; }
-.ih-show__pic { display: block; overflow: hidden; border: 1px solid var(--ih-line); border-radius: 18px; background: var(--ih-bg); }
+.ih-show__pic { position: relative; display: block; overflow: hidden; border: 1px solid var(--ih-line); border-radius: 18px; background: var(--ih-bg); }
 .ih-show__pic img { display: block; width: 100%; height: auto; }
 .ih-show__pic .ih-show__dark { display: none; }
 html[data-theme="dark"] .ih-show__pic .ih-show__dark { display: block; }
 html[data-theme="dark"] .ih-show__pic .ih-show__light { display: none; }
+/* Kaupunkikuva: sähkökatko leviää kolmessa vaiheessa; palautuu vasta, kun kuva on häipynyt */
+.ih-show__pic .ih-show__step { position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0s linear 0.6s; }
+.ih-show__item.is-on .ih-show__step { opacity: 1; }
+.ih-show__item.is-on .ih-show__step1 { transition: opacity 0.8s ease 1.4s; }
+.ih-show__item.is-on .ih-show__step2 { transition: opacity 0.8s ease 3s; }
+.ih-show__item.is-on .ih-show__step3 { transition: opacity 0.8s ease 4.6s; }
 .ih-show__item:hover .ih-show__pic { border-color: var(--ih-accent); }
 .ih-show__title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; font-weight: 600; font-size: 18px; line-height: 1.4; color: var(--ih-accent); }
 .ih-show__item:focus-visible { outline: 3px solid var(--ih-accent); outline-offset: 4px; border-radius: 18px; }
@@ -296,7 +302,7 @@ html[data-theme="dark"] .ih-show__pic .ih-show__light { display: none; }
 .ih-show__item:hover .ih-show__title { text-decoration: underline; }
 .ih-show__play::before { content: ""; position: absolute; left: 8px; top: 11px; width: 3px; height: 10px; border: solid var(--ih-muted); border-width: 0 3px; box-sizing: content-box; }
 .ih-show__play.is-stopped::before { width: 0; height: 0; left: 9px; top: 10px; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent var(--ih-muted); }
-@media (prefers-reduced-motion: reduce) { .ih-show__item { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ih-show__item, .ih-show__item .ih-show__step, .ih-show__item.is-on .ih-show__step { transition: none; } }
 @media (max-width: 400px) { .ih-show__nav .ih-show__dot { width: 22px; } .ih-show__me .ih-sa__p .ih-sa__lbl { font-size: 20px; } }
 .ih-sa { width: 100%; margin-top: 44px; }
 .ih-sa svg { display: block; width: 100%; height: auto; }
